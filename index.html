@@ -1,0 +1,597 @@
+<!doctype html>
+<!--
+  【著作權聲明】
+  台語文詞彙與語法 — 依研習筆記整理的台語構詞與句法教學網頁
+  Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  本網頁之程式碼、版面與教案設計著作權屬詹宗龍所有，僅供非營利之教育教學使用。
+  未經著作權人書面授權，不得重製、改作、散布或修改本網頁之全部或一部分。
+  詞的結構分類參考研習講義所引楊秀芳 P155，其著作權屬原權利人。
+  點卡播音：優先播教育部《臺灣台語常用詞辭典》官方錄音（https://sutian.moe.edu.tw/，著作權屬教育部）；辭典查無整詞錄音時，改用自製 snd-plus.js 組合音。
+  罕用漢字補字字型：豆腐烏 Tauhu Oo 20.05 子集（https://tauhu.tw/ ，SIL Open Font License 1.1，見 fonts/OFL.txt）。
+-->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="詹宗龍（臺中明道中學）">
+<meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
+<title>台語文詞彙與語法</title>
+<link rel="stylesheet" href="fonts/tauhu.css">
+<style>
+:root{--black:#111111;--yellow:#FFD400;--white:#FFFFFF;--g2:#2A2A2A;--g1:#F5F5F5;--ok:#1E9E4A;--ng:#D62828;--line:#E2E2E2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;font-family:"TaigiRare","Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;background:var(--g1);color:var(--black);line-height:1.7;font-size:17px}
+.rom{font-family:"Charis SIL","Segoe UI","Noto Sans",sans-serif;font-size:.85em;color:#555}
+/* 頂欄 */
+header.top{position:sticky;top:0;z-index:50;background:var(--black);color:var(--white);display:flex;align-items:center;gap:12px;padding:10px clamp(12px,3vw,32px)}
+header.top h1{margin:0;font-size:clamp(17px,2.4vw,24px);white-space:nowrap;letter-spacing:.04em}
+header.top h1 b{color:var(--yellow)}
+nav.chips{position:sticky;top:52px;z-index:40;background:var(--g2);display:flex;gap:6px;overflow-x:auto;padding:8px clamp(12px,3vw,32px);scrollbar-width:none}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:none;color:var(--white);text-decoration:none;font-size:15px;padding:4px 12px;border-radius:999px;border:1px solid #555;white-space:nowrap}
+nav.chips a.on,nav.chips a:hover{background:var(--yellow);color:var(--black);border-color:var(--yellow);font-weight:700}
+/* 封面 */
+.hero{background:var(--black);color:var(--white);padding:clamp(28px,6vw,64px) clamp(16px,5vw,64px);display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.hero h2{font-size:clamp(28px,5vw,52px);margin:0 0 10px;line-height:1.25}
+.hero h2 span{color:var(--yellow)}
+.hero p{margin:0;color:#ddd;font-size:clamp(16px,1.8vw,19px)}
+.formula{display:flex;flex-direction:column;gap:12px}
+.fbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:clamp(16px,2vw,20px)}
+.fbox .k{background:var(--yellow);color:var(--black);font-weight:800;padding:6px 14px;border-radius:10px;white-space:nowrap}
+.fbox .p{border:2px solid var(--yellow);color:var(--yellow);padding:4px 12px;border-radius:10px;white-space:nowrap}
+.fbox i{font-style:normal;color:#aaa}
+/* 區塊 */
+main{max-width:1180px;margin:0 auto;padding:0 clamp(12px,3vw,28px) 40px}
+section{background:var(--white);border-radius:18px;margin:28px 0;padding:clamp(18px,3vw,34px);box-shadow:0 2px 0 #e6e6e6}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sh .no{flex:none;width:44px;height:44px;border-radius:12px;background:var(--black);color:var(--yellow);font-weight:900;font-size:22px;display:grid;place-items:center}
+.sh h3{margin:0;font-size:clamp(22px,3vw,30px)}
+.lead{font-size:clamp(17px,2vw,19px);margin:0 0 16px}
+.lead mark,mark{background:var(--yellow);padding:0 4px;border-radius:4px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{border:2px solid var(--black);border-radius:14px;padding:14px 16px;background:var(--white)}
+.card h4{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card p{margin:4px 0}
+.tag{display:inline-block;background:var(--black);color:var(--yellow);font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.tag.y{background:var(--yellow);color:var(--black)}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ex span{background:var(--g1);border:1px solid var(--line);padding:2px 10px;border-radius:8px;font-size:17px;white-space:nowrap}
+.tip{background:#FFF8CC;border-left:6px solid var(--yellow);border-radius:10px;padding:12px 16px;margin:16px 0 0}
+.tip b:first-child{display:inline-block;margin-right:6px}
+.warn{background:#111;color:#fff;border-radius:12px;padding:14px 18px;margin-top:16px}
+.warn b{color:var(--yellow)}
+.ex span.say{cursor:pointer;user-select:none;transition:background .15s}
+.ex span.say::after{content:"🔊";font-size:.7em;margin-left:4px;opacity:.55}
+.ex span.say:hover{background:var(--yellow);border-color:var(--black)}
+.ex span.say.playing{background:var(--yellow);border-color:var(--black);box-shadow:0 0 0 2px var(--black)}
+.scale{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:0 0 16px;flex-wrap:nowrap}
+.scale .lv{flex:1;max-width:220px;border:2px solid var(--black);border-radius:14px;padding:10px;text-align:center;background:var(--white)}
+.scale .lv .ex{justify-content:center;margin:0 0 6px}
+.scale .lv small{font-size:14px;line-height:1.5}
+.scale .wkb{border-color:#1565C0;background:#EEF4FC}
+.scale .strb{border-color:var(--ng);background:#FDEEEE}
+.scale .lt{align-self:center;font-size:30px;font-weight:900}
+@media (max-width:560px){.scale{gap:4px}.scale .lv{padding:8px 4px}.scale .lt{font-size:22px}.scale .lv small{font-size:12px}}
+/* 例詞卡片平均占滿欄寬（v5） */
+.cp .ex,.card .ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.4em,1fr));gap:6px}
+.cp .ex:has(.rom),.card .ex:has(.rom){grid-template-columns:repeat(auto-fill,minmax(8.6em,1fr))}
+.cp .ex span,.card .ex span{text-align:center;padding:4px 6px}
+.cp .ex.wide,.card .ex.wide{grid-template-columns:repeat(auto-fill,minmax(7.6em,1fr))}
+/* 卡片加臺羅（v7） */
+.ex span.say{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;padding:5px 8px}
+.ex span.say::after{content:none}
+.ex span.say .hz{font-weight:400;white-space:nowrap}
+.ex span.say .hz::after{content:"🔊";font-size:.7em;margin-left:4px;opacity:.55}
+.ex span.say .tl{font-style:normal;font-family:"Charis SIL","Segoe UI","Noto Sans",sans-serif;font-size:.74em;color:#555;margin-top:2px;text-align:center;overflow-wrap:normal}
+.ex span.say.playing .tl,.ex span.say:hover .tl{color:#111}
+.cp .ex.c1,.card .ex.c1{grid-template-columns:repeat(auto-fill,minmax(5.6em,1fr))}
+.cp .ex.c2,.card .ex.c2{grid-template-columns:repeat(auto-fill,minmax(7.2em,1fr))}
+.cp .ex.c3,.card .ex.c3{grid-template-columns:repeat(auto-fill,minmax(9.4em,1fr))}
+.cp .ex.c4,.card .ex.c4{grid-template-columns:repeat(auto-fill,minmax(11.5em,1fr))}
+/* 所有例詞卡片統一一行兩個、平均占滿欄寬（v8） */
+div.ex{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px;margin-top:8px}
+.ex span.say{width:100%;min-width:0}
+.scale .lv div.ex{grid-template-columns:minmax(0,1fr)!important}
+#s5 td:nth-child(2){width:46%;min-width:250px}
+/* 單數最後一張橫跨兩欄，仍占滿欄寬（v10） */
+div.ex>span.say:last-child:nth-child(odd){grid-column:1/-1}
+/* 樹狀圖 */
+.tree{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:stretch}
+.root{grid-row:span 2;display:flex;align-items:center}
+.node{display:inline-block;border:2px solid var(--black);border-radius:10px;padding:4px 14px;font-weight:800;background:var(--white);white-space:nowrap;text-decoration:none;color:var(--black)}
+.node.big{background:var(--black);color:var(--yellow);font-size:22px;padding:10px 18px}
+.node.y{background:var(--yellow)}
+a.node:hover{outline:3px solid var(--yellow)}
+.branch{border-left:4px solid var(--black);padding:8px 0 8px 18px;margin:6px 0;position:relative}
+.branch>.row{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin:8px 0}
+.kids{display:flex;flex-direction:column;gap:8px;border-left:3px dashed #999;padding-left:14px}
+.kids .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kids small{color:#555}
+/* 複合詞 */
+.cp{border:2px solid var(--black);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.cp .hd{background:var(--black);color:var(--white);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cp .hd b{font-size:20px;color:var(--yellow);white-space:nowrap}
+.cp .hd em{font-style:normal;font-size:14px;color:#ccc;white-space:nowrap}
+.cp .bd{padding:12px 14px;flex:1}
+.fm{display:flex;gap:6px;align-items:center;margin:2px 0 8px;flex-wrap:wrap}
+.fm span{border:2px solid var(--black);border-radius:8px;padding:0 10px;font-weight:700;white-space:nowrap}
+.fm span.hl{background:var(--yellow)}
+.fm i{font-style:normal;font-weight:900}
+.sub{font-size:14px;color:#555;margin-top:8px}
+/* 表 */
+table{border-collapse:collapse;width:100%}
+.tw{overflow-x:auto}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--black);color:var(--yellow);white-space:nowrap}
+td.pt{font-weight:900;font-family:"Segoe UI",sans-serif;font-size:19px;white-space:nowrap}
+tr:nth-child(even) td{background:#FAFAFA}
+.str{color:var(--ng);font-weight:700;white-space:nowrap}.wk{color:#1565C0;font-weight:700;white-space:nowrap}
+/* 句子 */
+.sent{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:10px 0}
+.w{display:flex;flex-direction:column;align-items:center;gap:2px}
+.w b{font-size:clamp(20px,2.6vw,26px);padding:2px 10px;border-radius:8px;border:2px solid var(--black);background:var(--white)}
+.w small{font-size:13px;font-weight:700;white-space:nowrap}
+.w.s b{background:var(--black);color:var(--yellow)}
+.w.v b{background:var(--yellow)}
+.w.o b{background:var(--white)}
+.w.share b{background:var(--yellow);box-shadow:0 0 0 4px var(--black)}
+.ul{list-style:none;padding:0;margin:0}
+.ul li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.ul li:last-child{border:0}
+.yu{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.yu div{border:2px solid var(--black);border-radius:12px;padding:10px 12px}
+.yu div b{display:inline-block;background:var(--yellow);border-radius:6px;padding:0 8px;margin-right:6px}
+/* 測驗 */
+#quiz .q{font-size:clamp(19px,2.4vw,23px);font-weight:800;margin:6px 0 14px}
+#quiz .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#quiz button.opt{font:inherit;font-size:18px;padding:12px;border-radius:12px;border:2px solid var(--black);background:var(--white);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#quiz button.opt:hover:not(:disabled){background:var(--yellow)}
+#quiz button.opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+#quiz button.opt.wrong{background:var(--ng);color:#fff;border-color:var(--ng)}
+#quiz .fb{min-height:56px;margin-top:12px;font-size:17px}
+.qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.prog{flex:1;min-width:120px;height:10px;background:var(--g1);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--yellow);width:0;transition:width .3s}
+.btn{font:inherit;font-weight:800;background:var(--yellow);color:var(--black);border:2px solid var(--black);border-radius:12px;padding:10px 22px;cursor:pointer;white-space:nowrap}
+.btn.dk{background:var(--black);color:var(--yellow)}
+.result{text-align:center;padding:20px 0}
+.result .sc{font-size:56px;font-weight:900}
+footer.site-footer{background:var(--black);color:#ccc;text-align:center;padding:16px;font-size:14px}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .tree{grid-template-columns:1fr}
+  .root{grid-row:auto;margin-bottom:6px}
+  #quiz .opts{grid-template-columns:1fr}
+  nav.chips{top:48px}
+  .w b{font-size:18px;padding:2px 7px}
+  .sent{gap:4px}
+  .fbox{font-size:15px;gap:6px}
+  .fbox .k,.fbox .p{padding:3px 9px}
+}
+@media (max-width:300px){header.top h1{font-size:min(15px,5.2vw)!important}}
+</style>
+<style>/*TBTNS*/
+/* 標配3鈕（房子、全螢幕、QR code）：只放圖示、無外框 */
+.tbtns{display:flex;gap:6px;flex:0 0 auto;margin-left:auto;line-height:1}
+.tbtns.float{position:fixed;top:8px;right:8px;z-index:2147483645;background:rgba(17,17,17,.85);border-radius:10px;padding:2px}
+.tbtns button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:36px;height:36px;margin:0;padding:0;background:transparent;color:#fff;border:0;border-radius:8px;cursor:pointer;font-weight:400;-webkit-tap-highlight-color:transparent}
+.tbtns .qi{width:24px;height:24px;color:currentColor}
+.tbtns button:hover,.tbtns button:focus-visible{background:rgba(255,255,255,.18);outline:none}
+#tqrf .ex{display:none}#tqrf.on .en{display:none}#tqrf.on .ex{display:inline}
+@media(max-width:700px){header .in,header{flex-wrap:wrap}header h1{flex:1 1 0;min-width:0;white-space:nowrap;font-size:min(clamp(22px,4vw,32px),calc((100vw - 2*clamp(12px,1.6vw,28px) - 150px) / 10.5))}header p{order:3;flex-basis:100%;min-width:0;white-space:nowrap;font-size:min(14px,calc((100vw - 2*clamp(12px,1.6vw,28px)) / 28.5))}}
+#tqrfull{position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;background:#fff;color:#111;cursor:pointer;padding:1.5vh 2vw 1vh;box-sizing:border-box;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+#tqrfull[hidden]{display:none}
+#tqrfull .qrimg{width:min(96vw,calc(100vh - 64px));aspect-ratio:1}
+#tqrfull .qrimg svg{display:block;width:100%;height:100%}
+#tqrfull .qrft{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px}
+#tqrfull .qrh{grid-column:2;font-size:clamp(12px,1.8vh,18px);color:#777;white-space:nowrap}
+#tqrfull .qrc{grid-column:3;justify-self:end;text-align:right;font-size:clamp(11px,1.5vh,14px);color:#888;line-height:1.5;white-space:nowrap}
+@media print{.tbtns,#tqrfull{display:none!important}}
+/*/TBTNS*/</style>
+<style id="thk-css">
+/* 學思達講義／A3 海報 下載預覽（add_dl.py）© 2026 詹宗龍（臺中明道中學） */
+#thk{position:fixed;inset:0;z-index:2147483000;background:#111;color:#fff;display:flex;flex-direction:column;gap:clamp(6px,1.4vmin,12px);padding:clamp(8px,1.6vmin,16px);font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;box-sizing:border-box}
+#thk[hidden]{display:none}
+#thk *{box-sizing:border-box}
+#thk .thk-bar{display:flex;align-items:center;gap:clamp(6px,1.2vmin,12px);flex-wrap:nowrap;min-width:0}
+#thk .thk-tabs{display:flex;gap:6px;flex:0 1 auto;min-width:0}
+#thk .thk-tab{border:2px solid #FFD400;background:transparent;color:#FFD400;border-radius:999px;padding:.35em .9em;font:inherit;font-weight:900;font-size:clamp(13px,2.2vmin,19px);white-space:nowrap;cursor:pointer}
+#thk .thk-tab[aria-selected="true"]{background:#FFD400;color:#111}
+#thk .thk-ttl{flex:1 1 auto;min-width:0;font-weight:900;font-size:clamp(14px,2.4vmin,22px);color:#FFD400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#thk .thk-dl{flex:0 0 auto;display:inline-flex;align-items:center;gap:.4em;border:0;border-radius:999px;background:#FFD400;color:#111;font:inherit;font-weight:900;font-size:clamp(13px,2.2vmin,19px);padding:.45em 1em;white-space:nowrap;cursor:pointer}
+#thk .thk-dl svg{width:1.1em;height:1.1em}
+#thk .thk-x{flex:0 0 auto;width:clamp(34px,5.6vmin,46px);height:clamp(34px,5.6vmin,46px);border:2px solid #fff;border-radius:50%;background:transparent;color:#fff;font-size:clamp(18px,3vmin,26px);line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#thk .thk-body{flex:1 1 auto;min-height:0;overflow:auto;background:#2A2A2A;border-radius:12px;display:flex;justify-content:center;align-items:flex-start;padding:clamp(8px,2vmin,24px)}
+#thk .thk-body img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.5);cursor:zoom-in;margin:auto}
+#thk .thk-body.zoom img{max-height:none;width:min(100%,1240px);cursor:zoom-out;margin:0 auto}
+#thk .thk-note{color:#bbb;font-size:clamp(11px,1.8vmin,15px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){#thk .thk-ttl{display:none}#thk .thk-tabs{flex:1 1 auto}#thk .thk-tab{padding:.35em .6em}#thk .thk-dl{padding:.45em .7em}}
+</style></head>
+<body>
+<header class="top"><h1>台語文<b>詞彙</b>與<b>語法</b></h1><!--TBTNS--><div class="tbtns"><button type="button" id="tqrh" title="宗龍的台語課網站" aria-label="宗龍的台語課網站" onclick="window.open('https://sites.google.com/ms.mingdao.edu.tw/tsiam','_blank','noopener')"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></button><button type="button" id="tqrf" title="全螢幕" aria-label="全螢幕"><svg class="qi en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2.5H5.5V10H3zm11 0h7v7h-2.5V5.5H14zM3 14h2.5v4.5H10V21H3zm15.5 0H21v7h-7v-2.5h4.5z"/></svg><svg class="qi ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 3H10v7H3V7.5h4.5zM14 3h2.5v4.5H21V10h-7zM3 14h7v7H7.5v-4.5H3zm11 0h7v2.5h-4.5V21H14z"/></svg></button><button type="button" id="tqrb" title="全螢幕顯示本網頁 QR code" aria-label="全螢幕顯示本網頁 QR code"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg></button><button type="button" id="thkb" title="學思達講義（預覽、下載 PDF）" aria-label="學思達講義：預覽與下載 PDF"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10.5l5 5 5-5M4 16.5V20h16v-3.5"/></svg></button></div><!--/TBTNS-->
+</header>
+<nav class="chips" id="chips">
+  <a href="#s1">① 語素</a><a href="#s2">② 詞的結構</a><a href="#s3">③ 複合詞</a><a href="#s4">④ 派生詞</a><a href="#s5">⑤ 重疊詞</a><a href="#s6">⑥ 漢語句法特性</a><a href="#s7">⑦ 台語句型</a><a href="#quiz">✎ 小測驗</a>
+</nav>
+
+<div class="hero">
+  <div>
+    <h2>台語的<span>詞</span>按怎組？<br>台語的<span>句</span>按怎排？</h2>
+    <p>從最小的「語素」開始，一步一步看懂台語的構詞方式，再比較台語句子和英語、華語有什麼不一樣。每個重點都附例子，最後還有小測驗。</p>
+  </div>
+  <div class="formula">
+    <div class="fbox"><span class="k">台灣本土語</span><i>＝</i><span class="p">南島語</span><i>＋</i><span class="p">漢語</span></div>
+    <div class="fbox"><span class="k">漢語</span><i>以</i><span class="p">台語</span><i>和</i><span class="p">客語</span><i>為大宗</i></div>
+    <div class="fbox"><span class="k">詞</span><i>＝</i><span class="p">單純詞</span><i>＋</i><span class="p">合成詞</span></div>
+  </div>
+</div>
+
+<main>
+<!-- ① 語素 -->
+<section id="s1">
+  <div class="sh"><span class="no">1</span><h3>語素：最小的音義單位</h3></div>
+  <p class="lead"><mark>語素（詞素）</mark>是「有聲音、也有意思」的最小單位，也是最小的語法單位。所有的詞都是由語素組成的。<br>語素不一定只有一個字——有的要兩個字、甚至四個字合起來才有意思。</p>
+  <div class="grid g3">
+    <div class="card"><h4>單音節語素 <span class="tag">1 字</span></h4><p>一個字就有意思。</p><div class="ex c1"><span class="say" data-r="thinn" title="thinn"><b class="hz">天</b><i class="tl">thinn</i></span><span class="say" data-r="tuē" title="tuē"><b class="hz">地</b><i class="tl">tuē</i></span><span class="say" data-r="lâng" title="lâng"><b class="hz">人</b><i class="tl">lâng</i></span><span class="say" data-r="sńg" title="sńg"><b class="hz">耍</b><i class="tl">sńg</i></span><span class="say" data-r="bih" title="bih"><b class="hz">覕</b><i class="tl">bih</i></span><span class="say" data-r="tsia̍h" title="tsia̍h"><b class="hz">食</b><i class="tl">tsia̍h</i></span></div></div>
+    <div class="card"><h4>雙音節語素 <span class="tag">2 字</span></h4><p>兩字分開就沒有意思。</p><div class="ex c1"><span class="say" data-r="a-tsa" title="a-tsa"><b class="hz">腌臢</b><i class="tl">a-<wbr>tsa</i></span><span class="say" data-r="ak-tsak" title="ak-tsak"><b class="hz">齷齪</b><i class="tl">ak-<wbr>tsak</i></span></div></div>
+    <div class="card"><h4>多音節語素 <span class="tag">3 字以上</span></h4><p>整串合起來才有意思。</p><div class="ex c3"><span class="say" data-r="a-lí-put-ta̍t" title="a-lí-put-ta̍t"><b class="hz">阿里不達</b><i class="tl">a-<wbr>lí-<wbr>put-<wbr>ta̍t</i></span><span class="say" data-r="mi-mi-mauh-mauh" title="mi-mi-mauh-mauh"><b class="hz">糜糜卯卯</b><i class="tl">mi-<wbr>mi-<wbr>mauh-<wbr>mauh</i></span></div></div>
+  </div>
+</section>
+
+<!-- ② 詞的結構 -->
+<section id="s2">
+  <div class="sh"><span class="no">2</span><h3>詞的結構：單純詞 vs 合成詞</h3></div>
+  <p class="lead">判斷口訣：<mark>拆開後每個字還有沒有自己的意思？</mark>沒有 → 單純詞；有 → 合成詞。</p>
+  <div class="tree">
+    <div class="root"><span class="node big">詞</span></div>
+    <div class="branch">
+      <div class="row"><span class="node y">單純詞</span><span>只有單一意思，不能再拆</span></div>
+      <div class="kids">
+        <div class="row"><span class="node">單音詞</span><small>山、水、人、火</small></div>
+        <div class="row"><span class="node">複音詞</span><small>（雙音節或多音節）</small></div>
+        <div class="kids">
+          <div class="row"><span class="node">衍聲詞</span><small>字拆開就沒意思：蟧蜈、蜘蛛</small></div>
+          <div class="row"><span class="node">外來詞</span><small>葡萄、玻璃</small></div>
+          <div class="row"><span class="node">音譯詞</span><small><span class="rom">gá-suh</span>（瓦斯）、咖啡、<span class="rom">bá-suh</span>（巴士）</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="branch">
+      <div class="row"><span class="node y">合成詞</span><span>由兩個以上語素組成</span></div>
+      <div class="kids">
+        <div class="row"><a class="node" href="#s3">複合詞 →</a><small>詞幹＋詞幹</small></div>
+        <div class="row"><a class="node" href="#s4">派生詞 →</a><small>詞幹＋詞綴（前綴／中綴／後綴）</small></div>
+        <div class="row"><a class="node" href="#s5">重疊詞 →</a><small>AA、ABB、AABB……</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip"><b>💡 例子</b>「斟酌」<b>不是</b>單純詞：兩字拆開後，「斟」還有「斟茶」的意思，所以它屬於合成詞。</div>
+</section>
+
+<!-- ③ 複合詞 -->
+<section id="s3">
+  <div class="sh"><span class="no">3</span><h3>複合詞：詞幹＋詞幹（五種）</h3></div>
+  <p class="lead"><mark>詞幹</mark>＝有實際意思的字。兩個詞幹結合時，依「誰跟誰是什麼關係」分成五種。</p>
+  <div class="grid g3">
+    <div class="cp"><div class="hd"><b>主謂式</b><em>主角＋描述</em></div><div class="bd">
+      <div class="fm"><span class="hl">主語(名詞)</span><i>＋</i><span>描述</span></div>
+      <p>後面的字用來描述前面的主角，主角都是名詞。變調要看<b>主語的最後一個字</b>（緊接謂語的字），例：腹肚枵看「肚」、耳空輕看「空」。</p>
+      <div class="sub">● 主語尾字唸本調（不變調）</div><div class="ex c3"><span class="say" data-r="thinn-kng" title="thinn-kng"><b class="hz">天光</b><i class="tl">thinn-<wbr>kng</i></span><span class="say" data-r="tuē-tāng" title="tuē-tāng"><b class="hz">地動</b><i class="tl">tuē-<wbr>tāng</i></span><span class="say" data-r="gue̍h înn" title="gue̍h-înn"><b class="hz">月圓</b><i class="tl">gue̍h-<wbr>înn</i></span><span class="say" data-r="thâu-thiànn" title="thâu-thiànn"><b class="hz">頭疼</b><i class="tl">thâu-<wbr>thiànn</i></span><span class="say" data-r="kuann ngē-huà" title="kuann-ngē-huà"><b class="hz">肝硬化</b><i class="tl">kuann-<wbr>ngē-<wbr>huà</i></span><span class="say" data-r="uī-khuì-iông" title="uī-khuì-iông"><b class="hz">胃潰瘍</b><i class="tl">uī-<wbr>khuì-<wbr>iông</i></span><span class="say" data-r="tshiú-tsiān" title="tshiú-tsiān"><b class="hz">手賤</b><i class="tl">tshiú-<wbr>tsiān</i></span><span class="say" data-r="sim-sng" title="sim-sng"><b class="hz">心酸</b><i class="tl">sim-<wbr>sng</i></span><span class="say" data-r="tshuì-tshàu" title="tshuì-tshàu"><b class="hz">喙臭</b><i class="tl">tshuì-<wbr>tshàu</i></span><span class="say" data-r="pak-tóo-iau" title="pak-tóo-iau"><b class="hz">腹肚枵</b><i class="tl">pak-<wbr>tóo-<wbr>iau</i></span><span class="say" data-r="hī-khang-tāng" title="hī-khang-tāng"><b class="hz">耳空重</b><i class="tl">hī-<wbr>khang-<wbr>tāng</i></span><span class="say" data-r="ba̍k-khang-tshiah" title="ba̍k-khang-tshiah"><b class="hz">目空赤</b><i class="tl">ba̍k-<wbr>khang-<wbr>tshiah</i></span></div>
+      <div class="sub">● 主語尾字要變調</div><div class="ex c3"><span class="say" data-r="tshuì-ta" title="tshuì-ta"><b class="hz">喙焦</b><i class="tl">tshuì-<wbr>ta</i></span><span class="say" data-r="bīn-si̍k" title="bīn-si̍k"><b class="hz">面熟</b><i class="tl">bīn-<wbr>si̍k</i></span><span class="say" data-r="sim-sik" title="sim-sik"><b class="hz">心適</b><i class="tl">sim-<wbr>sik</i></span><span class="say" data-r="hī-khang-khin" title="hī-khang-khin"><b class="hz">耳空輕</b><i class="tl">hī-<wbr>khang-<wbr>khin</i></span><span class="say" data-r="lūn-piánn-kauh" title="lūn-piánn-kauh"><b class="hz">潤餅𩛩</b><i class="tl">lūn-<wbr>piánn-<wbr>kauh</i></span><span class="say" data-r="sim-būn" title="sim-būn"><b class="hz">心悶</b><i class="tl">sim-<wbr>būn</i></span></div>
+    </div></div>
+    <div class="cp"><div class="hd"><b>動賓式</b><em>又稱 述賓式</em></div><div class="bd">
+      <div class="fm"><span class="hl">動詞 V</span><i>＋</i><span>受詞 O</span></div>
+      <p>「賓」就是受詞，受詞都是名詞。</p>
+      <div class="ex c2"><span class="say" data-r="tsia̍h-pn̄g" title="tsia̍h-pn̄g"><b class="hz">食飯</b><i class="tl">tsia̍h-<wbr>pn̄g</i></span><span class="say" data-r="tsú-tshài" title="tsú-tshài"><b class="hz">煮菜</b><i class="tl">tsú-<wbr>tshài</i></span><span class="say" data-r="tshut-sai" title="tshut-sai"><b class="hz">出師</b><i class="tl">tshut-<wbr>sai</i></span><span class="say" data-r="bô-sim" title="bô-sim"><b class="hz">無心</b><i class="tl">bô-<wbr>sim</i></span><span class="say" data-r="pìnn-bīn" title="pìnn-bīn"><b class="hz">變面</b><i class="tl">pìnn-<wbr>bīn</i></span><span class="say" data-r="tú-siàu" title="tú-siàu"><b class="hz">拄數</b><i class="tl">tú-<wbr>siàu</i></span><span class="say" data-r="huì-khì" title="huì-khì"><b class="hz">費氣</b><i class="tl">huì-<wbr>khì</i></span><span class="say" data-r="tha̍k-tsheh" title="tha̍k-tsheh"><b class="hz">讀冊</b><i class="tl">tha̍k-<wbr>tsheh</i></span><span class="say" data-r="sué-bīn" title="sué-bīn"><b class="hz">洗面</b><i class="tl">sué-<wbr>bīn</i></span><span class="say" data-r="tshiùnn-kua" title="tshiùnn-kua"><b class="hz">唱歌</b><i class="tl">tshiùnn-<wbr>kua</i></span><span class="say" data-r="phah-kiû" title="phah-kiû"><b class="hz">拍球</b><i class="tl">phah-<wbr>kiû</i></span><span class="say" data-r="siá-lī" title="siá-lī"><b class="hz">寫字</b><i class="tl">siá-<wbr>lī</i></span><span class="say" data-r="sàu-tè" title="sàu-tè"><b class="hz">掃地</b><i class="tl">sàu-<wbr>tè</i></span><span class="say" data-r="khui-mn̂g" title="khui-mn̂g"><b class="hz">開門</b><i class="tl">khui-<wbr>mn̂g</i></span><span class="say" data-r="khí-tshù" title="khí-tshù"><b class="hz">起厝</b><i class="tl">khí-<wbr>tshù</i></span><span class="say" data-r="khui-tshia" title="khui-tshia"><b class="hz">開車</b><i class="tl">khui-<wbr>tshia</i></span><span class="say" data-r="khan-tshiú" title="khan-tshiú"><b class="hz">牽手</b><i class="tl">khan-<wbr>tshiú</i></span><span class="say" data-r="lo̍h-hōo" title="lo̍h-hōo"><b class="hz">落雨</b><i class="tl">lo̍h-<wbr>hōo</i></span></div>
+    </div></div>
+    <div class="cp"><div class="hd"><b>動補式</b><em>又稱 述補式</em></div><div class="bd">
+      <div class="fm"><span class="hl">動詞 V</span><i>＋</i><span>補語 C</span></div>
+      <p>後面的字補充說明前面動詞的結果或方向。</p>
+      <div class="ex c2"><span class="say" data-r="pha̍k-ta" title="pha̍k-ta"><b class="hz">曝焦</b><i class="tl">pha̍k-<wbr>ta</i></span><span class="say" data-r="buē-tiāu" title="buē-tiāu"><b class="hz">賣掉</b><i class="tl">buē-<wbr>tiāu</i></span><span class="say" data-r="li̍p-lâi" title="li̍p-lâi"><b class="hz">入來</b><i class="tl">li̍p-<wbr>lâi</i></span><span class="say" data-r="tshut-lâi" title="tshut-lâi"><b class="hz">出來</b><i class="tl">tshut-<wbr>lâi</i></span><span class="say" data-r="bé-suah" title="bé-suah"><b class="hz">買煞</b><i class="tl">bé-<wbr>suah</i></span><span class="say" data-r="khuànn-phuà" title="khuànn-phuà"><b class="hz">看破</b><i class="tl">khuànn-<wbr>phuà</i></span><span class="say" data-r="khì-sí" title="khì-sí"><b class="hz">氣死</b><i class="tl">khì-<wbr>sí</i></span><span class="say" data-r="tsia̍h-liáu" title="tsia̍h-liáu"><b class="hz">食了</b><i class="tl">tsia̍h-<wbr>liáu</i></span><span class="say" data-r="khùn-pá" title="khùn-pá"><b class="hz">睏飽</b><i class="tl">khùn-<wbr>pá</i></span><span class="say" data-r="hām-bîn" title="hām-bîn"><b class="hz">陷眠</b><i class="tl">hām-<wbr>bîn</i></span><span class="say" data-r="suat-bîng" title="suat-bîng"><b class="hz">說明</b><i class="tl">suat-<wbr>bîng</i></span><span class="say" data-r="phah-phuà" title="phah-phuà"><b class="hz">拍破</b><i class="tl">phah-<wbr>phuà</i></span><span class="say" data-r="tsia̍h-pá" title="tsia̍h-pá"><b class="hz">食飽</b><i class="tl">tsia̍h-<wbr>pá</i></span><span class="say" data-r="khuànn-kìnn" title="khuànn-kìnn"><b class="hz">看見</b><i class="tl">khuànn-<wbr>kìnn</i></span><span class="say" data-r="pua̍h-tó" title="pua̍h-tó"><b class="hz">跋倒</b><i class="tl">pua̍h-<wbr>tó</i></span><span class="say" data-r="tōng-phuà" title="tōng-phuà"><b class="hz">撞破</b><i class="tl">tōng-<wbr>phuà</i></span><span class="say" data-r="phah-tshínn" title="phah-tshínn"><b class="hz">拍醒</b><i class="tl">phah-<wbr>tshínn</i></span><span class="say" data-r="phah-bô--khì" title="phah-bô--khì"><b class="hz">拍無去</b><i class="tl">phah-<wbr>bô-<wbr>-<wbr>khì</i></span></div>
+    </div></div>
+    <div class="cp"><div class="hd"><b>並列式</b><em>又稱 聯合式</em></div><div class="bd">
+      <div class="fm"><span class="hl">A</span><i>＝</i><span class="hl">B</span></div>
+      <p>兩字一樣重要，沒有高低之分。</p>
+      <div class="ex c2"><span class="say" data-r="ang-bóo" title="ang-bóo"><b class="hz">翁某</b><i class="tl">ang-<wbr>bóo</i></span><span class="say" data-r="oo-pe̍h" title="oo-pe̍h"><b class="hz">烏白</b><i class="tl">oo-<wbr>pe̍h</i></span><span class="say" data-r="tsá-bān" title="tsá-bān"><b class="hz">早慢</b><i class="tl">tsá-<wbr>bān</i></span><span class="say" data-r="khin-tāng" title="khin-tāng"><b class="hz">輕重</b><i class="tl">khin-<wbr>tāng</i></span><span class="say" data-r="sinn-sí" title="sinn-sí"><b class="hz">生死</b><i class="tl">sinn-<wbr>sí</i></span><span class="say" data-r="ke-kiám" title="ke-kiám"><b class="hz">加減</b><i class="tl">ke-<wbr>kiám</i></span><span class="say" data-r="pak-tóo" title="pak-tóo"><b class="hz">腹肚</b><i class="tl">pak-<wbr>tóo</i></span><span class="say" data-r="thiànn-sioh" title="thiànn-sioh"><b class="hz">疼惜</b><i class="tl">thiànn-<wbr>sioh</i></span><span class="say" data-r="tian-tò" title="tian-tò"><b class="hz">顛倒</b><i class="tl">tian-<wbr>tò</i></span><span class="say" data-r="kian-kiông" title="kian-kiông"><b class="hz">堅強</b><i class="tl">kian-<wbr>kiông</i></span><span class="say" data-r="tsai-eh" title="tsai-eh"><b class="hz">災厄</b><i class="tl">tsai-<wbr>eh</i></span><span class="say" data-r="siu-sok" title="siu-sok"><b class="hz">收束</b><i class="tl">siu-<wbr>sok</i></span><span class="say" data-r="hū-bió" title="hū-bió"><b class="hz">父母</b><i class="tl">hū-<wbr>bió</i></span><span class="say" data-r="hiann-tī" title="hiann-tī"><b class="hz">兄弟</b><i class="tl">hiann-<wbr>tī</i></span><span class="say" data-r="tuā-suè" title="tuā-suè"><b class="hz">大細</b><i class="tl">tuā-<wbr>suè</i></span><span class="say" data-r="huann-hí" title="huann-hí"><b class="hz">歡喜</b><i class="tl">huann-<wbr>hí</i></span><span class="say" data-r="kha-tshiú" title="kha-tshiú"><b class="hz">跤手</b><i class="tl">kha-<wbr>tshiú</i></span><span class="say" data-r="tsí-bē" title="tsí-bē"><b class="hz">姊妹</b><i class="tl">tsí-<wbr>bē</i></span></div>
+    </div></div>
+    <div class="cp"><div class="hd"><b>偏正式</b><em>修飾＋中心</em></div><div class="bd">
+      <div class="fm"><span>修飾</span><i>＋</i><span class="hl">中心(較重要)</span></div>
+      <p>後面的字比較重要，前面的字修飾它。</p>
+      <div class="ex c2"><span class="say" data-r="tshiū-kun" title="tshiū-kun"><b class="hz">樹根</b><i class="tl">tshiū-<wbr>kun</i></span><span class="say" data-r="hue-hn̂g" title="hue-hn̂g"><b class="hz">花園</b><i class="tl">hue-<wbr>hn̂g</i></span><span class="say" data-r="ba̍k-kiànn" title="ba̍k-kiànn"><b class="hz">目鏡</b><i class="tl">ba̍k-<wbr>kiànn</i></span><span class="say" data-r="kún-tsuí" title="kún-tsuí"><b class="hz">滾水</b><i class="tl">kún-<wbr>tsuí</i></span><span class="say" data-r="tshìn-kuānn" title="tshìn-kuānn"><b class="hz">凊汗</b><i class="tl">tshìn-<wbr>kuānn</i></span><span class="say" data-r="oo-tshinn" title="oo-tshinn"><b class="hz">烏青</b><i class="tl">oo-<wbr>tshinn</i></span><span class="say" data-r="sio-lua̍h" title="sio-lua̍h"><b class="hz">燒熱</b><i class="tl">sio-<wbr>lua̍h</i></span><span class="say" data-r="hún-âng" title="hún-âng"><b class="hz">粉紅</b><i class="tl">hún-<wbr>âng</i></span><span class="say" data-r="sí-kiâm" title="sí-kiâm"><b class="hz">死鹹</b><i class="tl">sí-<wbr>kiâm</i></span><span class="say" data-r="tuā-tai" title="tuā-tai"><b class="hz">大呆</b><i class="tl">tuā-<wbr>tai</i></span><span class="say" data-r="m̄-ta̍t" title="m̄-ta̍t"><b class="hz">毋值</b><i class="tl">m̄-<wbr>ta̍t</i></span><span class="say" data-r="kín-tsáu" title="kín-tsáu"><b class="hz">緊走</b><i class="tl">kín-<wbr>tsáu</i></span><span class="say" data-r="sio-su" title="sio-su"><b class="hz">相輸</b><i class="tl">sio-<wbr>su</i></span><span class="say" data-r="put-hàu" title="put-hàu"><b class="hz">不孝</b><i class="tl">put-<wbr>hàu</i></span><span class="say" data-r="put-siàu" title="put-siàu"><b class="hz">不肖</b><i class="tl">put-<wbr>siàu</i></span><span class="say" data-r="luān-lâi" title="luān-lâi"><b class="hz">亂來</b><i class="tl">luān-<wbr>lâi</i></span><span class="say" data-r="thau-the̍h" title="thau-the̍h"><b class="hz">偷提</b><i class="tl">thau-<wbr>the̍h</i></span><span class="say" data-r="tshoo-kang" title="tshoo-kang"><b class="hz">粗工</b><i class="tl">tshoo-<wbr>kang</i></span></div>
+    </div></div>
+    <div class="cp" style="border-style:dashed"><div class="hd" style="background:var(--yellow)"><b style="color:var(--black)">一句話記住</b></div><div class="bd">
+      <ul class="ul">
+        <li><b>主謂</b>：誰 → 怎麼了（天光）</li>
+        <li><b>動賓</b>：做 → 什麼（食飯）</li>
+        <li><b>動補</b>：做 → 結果（曝焦）</li>
+        <li><b>並列</b>：一樣大（翁某）</li>
+        <li><b>偏正</b>：後面是主角（花園）</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<!-- ④ 派生詞 -->
+<section id="s4">
+  <div class="sh"><span class="no">4</span><h3>派生詞（衍生詞）：詞幹＋詞綴</h3></div>
+  <p class="lead"><mark>詞綴</mark>本身意思很虛，黏在詞幹的前、中、後，依位置分成三種。</p>
+  <div class="grid g3">
+    <div class="card"><h4>前綴 <span class="tag">放前面</span><span class="tag y">數量不多</span></h4>
+      <ul class="ul">
+        <li><b>阿</b>：單字沒有意思<div class="ex c1"><span class="say" data-r="a-bîng" title="a-bîng"><b class="hz">阿明</b><i class="tl">A-<wbr>bîng</i></span><span class="say" data-r="a-koo" title="a-koo"><b class="hz">阿姑</b><i class="tl">a-<wbr>koo</i></span><span class="say" data-r="a-peh" title="a-peh"><b class="hz">阿伯</b><i class="tl">a-<wbr>peh</i></span><span class="say" data-r="a-tsik" title="a-tsik"><b class="hz">阿叔</b><i class="tl">a-<wbr>tsik</i></span><span class="say" data-r="a-kong" title="a-kong"><b class="hz">阿公</b><i class="tl">a-<wbr>kong</i></span><span class="say" data-r="a-má" title="a-má"><b class="hz">阿媽</b><i class="tl">a-<wbr>má</i></span></div></li>
+        <li><b>老</b>：意思變虛（虛化）<div class="ex c2"><span class="say" data-r="lāu-su" title="lāu-su"><b class="hz">老師</b><i class="tl">lāu-<wbr>su</i></span><span class="say" data-r="lāu-sai-hū" title="lāu-sai-hū"><b class="hz">老師傅</b><i class="tl">lāu-<wbr>sai-<wbr>hū</i></span><span class="say" data-r="lāu-sian-kak" title="lāu-sian-kak"><b class="hz">老先覺</b><i class="tl">lāu-<wbr>sian-<wbr>kak</i></span><span class="say" data-r="lāu-pē" title="lāu-pē"><b class="hz">老爸</b><i class="tl">lāu-<wbr>pē</i></span><span class="say" data-r="lāu-bú" title="lāu-bú"><b class="hz">老母</b><i class="tl">lāu-<wbr>bú</i></span><span class="say" data-r="lāu-hiann" title="lāu-hiann"><b class="hz">老兄</b><i class="tl">lāu-<wbr>hiann</i></span></div><small>「老師」是師沒錯，但不一定老。</small></li>
+        <li><b>相</b>：完全虛化<div class="ex c2"><span class="say" data-r="sio-tsio" title="sio-tsio"><b class="hz">相招</b><i class="tl">sio-<wbr>tsio</i></span><span class="say" data-r="sio-kóng" title="sio-kóng"><b class="hz">相講</b><i class="tl">sio-<wbr>kóng</i></span><span class="say" data-r="sio-phiàn" title="sio-phiàn"><b class="hz">相騙</b><i class="tl">sio-<wbr>phiàn</i></span><span class="say" data-r="sio-sàng" title="sio-sàng"><b class="hz">相送</b><i class="tl">sio-<wbr>sàng</i></span><span class="say" data-r="sio-kò" title="sio-kò"><b class="hz">相告</b><i class="tl">sio-<wbr>kò</i></span><span class="say" data-r="sio-tshiánn" title="sio-tshiánn"><b class="hz">相請</b><i class="tl">sio-<wbr>tshiánn</i></span></div></li>
+      </ul></div>
+    <div class="card"><h4>中綴 <span class="tag">放中間</span></h4>
+      <p>「仔」夾在中間；把「仔」拿掉，剩下的詞還是有意思。</p>
+      <div class="ex c2"><span class="say" data-r="pue-á-té" title="pue-á-té"><b class="hz">杯仔底</b><i class="tl">pue-<wbr>á-<wbr>té</i></span><span class="say" data-r="au-á-té" title="au-á-té"><b class="hz">甌仔底</b><i class="tl">au-<wbr>á-<wbr>té</i></span><span class="say" data-r="lūn-á-tíng" title="lūn-á-tíng"><b class="hz">崙仔頂</b><i class="tl">lūn-<wbr>á-<wbr>tíng</i></span><span class="say" data-r="ô-á-tsian" title="ô-á-tsian"><b class="hz">蚵仔煎</b><i class="tl">ô-<wbr>á-<wbr>tsian</i></span><span class="say" data-r="kue-á-lōo" title="kue-á-lōo"><b class="hz">街仔路</b><i class="tl">kue-<wbr>á-<wbr>lōo</i></span><span class="say" data-r="tê-á-iû" title="tê-á-iû"><b class="hz">茶仔油</b><i class="tl">tê-<wbr>á-<wbr>iû</i></span></div>
+      <p class="sub">例：杯仔底 → 拿掉「仔」→ 杯底，仍然通。</p></div>
+    <div class="card"><h4>後綴 <span class="tag">放後面</span></h4>
+      <ul class="ul">
+        <li><b>名詞</b><div class="ex c1"><span class="say" data-r="kam-á" title="kam-á"><b class="hz">柑仔</b><i class="tl">kam-<wbr>á</i></span><span class="say" data-r="tik-á" title="tik-á"><b class="hz">竹仔</b><i class="tl">tik-<wbr>á</i></span><span class="say" data-r="pang-á" title="pang-á"><b class="hz">枋仔</b><i class="tl">pang-<wbr>á</i></span><span class="say" data-r="bō-á" title="bō-á"><b class="hz">帽仔</b><i class="tl">bō-<wbr>á</i></span><span class="say" data-r="toh-á" title="toh-á"><b class="hz">桌仔</b><i class="tl">toh-<wbr>á</i></span><span class="say" data-r="kim-á" title="kim-á"><b class="hz">金仔</b><i class="tl">kim-<wbr>á</i></span></div></li>
+        <li><b>形容詞</b><div class="ex c1"><span class="say" data-r="kiâm--ê" title="kiâm--ê"><b class="hz">鹹的</b><i class="tl">kiâm-<wbr>-<wbr>ê</i></span><span class="say" data-r="tshit--ê" title="tshit--ê"><b class="hz">七的</b><i class="tl">tshit-<wbr>-<wbr>ê</i></span><span class="say" data-r="kīn--ê" title="kīn--ê"><b class="hz">近的</b><i class="tl">kīn-<wbr>-<wbr>ê</i></span><span class="say" data-r="tsió--ê" title="tsió--ê"><b class="hz">少的</b><i class="tl">tsió-<wbr>-<wbr>ê</i></span><span class="say" data-r="la̍k--ê" title="la̍k--ê"><b class="hz">六的</b><i class="tl">la̍k-<wbr>-<wbr>ê</i></span><span class="say" data-r="kim--ê" title="kim--ê"><b class="hz">金的</b><i class="tl">kim-<wbr>-<wbr>ê</i></span></div></li>
+        <li><b>副詞</b><div class="ex c3"><span class="say" data-r="bān-bān-á" title="bān-bān-á"><b class="hz">慢慢仔</b><i class="tl">bān-<wbr>bān-<wbr>á</i></span><span class="say" data-r="tiām-tiām-á" title="tiām-tiām-á"><b class="hz">恬恬仔</b><i class="tl">tiām-<wbr>tiām-<wbr>á</i></span><span class="say" data-r="hó-hó-á" title="hó-hó-á"><b class="hz">好好仔</b><i class="tl">hó-<wbr>hó-<wbr>á</i></span><span class="say" data-r="khin-siann-á" title="khin-siann-á"><b class="hz">輕聲仔</b><i class="tl">khin-<wbr>siann-<wbr>á</i></span><span class="say" data-r="ta̍uh-ta̍uh-á" title="ta̍uh-ta̍uh-á"><b class="hz">沓沓仔</b><i class="tl">ta̍uh-<wbr>ta̍uh-<wbr>á</i></span><span class="say" data-r="khuann-khuann-á" title="khuann-khuann-á"><b class="hz">寬寬仔</b><i class="tl">khuann-<wbr>khuann-<wbr>á</i></span></div></li>
+      </ul></div>
+  </div>
+  <div class="warn">
+    <b>⚠ 注意：這些「仔」不是中綴！</b>要看前後兩段誰比較重要：
+    <ul style="margin:8px 0 0;padding-left:20px">
+      <li><b>歌仔／戲</b>：「戲」比「歌仔」重要 → <b>偏正式</b></li>
+      <li><b>李仔／糖</b>：「糖」比「李仔」重要 → <b>偏正式</b></li>
+      <li><b>囡仔／人</b>：「仔」是「囡」的後綴，「囡仔」和「人」一樣重要 → <b>並列式</b></li>
+    </ul>
+  </div>
+  <div class="warn">
+    <b>⚠ 注意：同樣是「相＋動詞」，要看「相」還有沒有「互相」的意思：</b>
+    <ul style="margin:8px 0 0;padding-left:20px">
+      <li><b>相輸</b>（打賭）：要雙方才賭得起來，「相」還保留「互相」的意思。所以筆記把它歸在<b>偏正式</b>，「相」當副詞修飾後面的動詞，就像「緊走」的「緊」。</li>
+      <li><b>相招、相講、相騙</b>：都是單方向的。騙人不必雙方互騙，邀人也是單方面邀，「相」已經沒有「互相」的意思，所以是<b>完全虛化的前綴</b>。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ⑤ 重疊詞 -->
+<section id="s5">
+  <div class="sh"><span class="no">5</span><h3>重疊詞：字重複出現</h3></div>
+  <p class="lead">用 A、B、C 代表不同的字，看哪個字重複。多數重疊會<span class="str">強化</span>語氣，但 <b>AA</b> 和 <b>ABAB</b> 是<span class="wk">弱化</span>（有點、稍微）。</p>
+  <div class="scale">
+    <div class="lv wkb"><div class="ex c1"><span class="say" data-r="âng-âng" title="âng-âng"><b class="hz">紅紅</b><i class="tl">âng-<wbr>âng</i></span></div><small><b>AA</b>　弱化<br>有一點紅</small></div>
+    <div class="lt">＜</div>
+    <div class="lv"><div class="ex c1"><span class="say" data-r="âng" title="âng"><b class="hz">紅</b><i class="tl">âng</i></span></div><small><b>A</b>　原本<br>紅</small></div>
+    <div class="lt">＜</div>
+    <div class="lv strb"><div class="ex c2"><span class="say" data-r="âng-âng-âng" title="âng-âng-âng"><b class="hz">紅紅紅</b><i class="tl">a̋ng-<wbr>âng-<wbr>âng</i></span></div><small><b>AAA</b>　強化<br>非常紅</small></div>
+  </div>
+  <div class="tw"><table>
+    <tr><th>型式</th><th>例子</th><th>效果／說明</th></tr>
+    <tr><td class="pt">AA</td><td><div class="ex c1"><span class="say" data-r="âng-âng" title="âng-âng"><b class="hz">紅紅</b><i class="tl">âng-<wbr>âng</i></span><span class="say" data-r="pe̍h-pe̍h" title="pe̍h-pe̍h"><b class="hz">白白</b><i class="tl">pe̍h-<wbr>pe̍h</i></span></div></td><td><span class="wk">弱化</span>　比單字 A 還弱：「有一點紅」</td></tr>
+    <tr><td class="pt">AAA</td><td><div class="ex c2"><span class="say" data-r="âng-âng-âng" title="âng-âng-âng"><b class="hz">紅紅紅</b><i class="tl">a̋ng-<wbr>âng-<wbr>âng</i></span></div></td><td><span class="str">強化</span>　比單字 A 還強：「非常紅」<br><small>程度：AA ＜ A ＜ AAA</small></td></tr>
+    <tr><td class="pt">ABB</td><td><div class="ex c3"><span class="say" data-r="thâu-lê-lê" title="thâu-lê-lê"><b class="hz">頭犁犁</b><i class="tl">thâu-<wbr>lê-<wbr>lê</i></span><span class="say" data-r="tsáu-thàu-thàu" title="tsáu-thàu-thàu"><b class="hz">走透透</b><i class="tl">tsáu-<wbr>thàu-<wbr>thàu</i></span><span class="say" data-r="pe̍h-siak-siak" title="pe̍h-siak-siak"><b class="hz">白鑠鑠</b><i class="tl">pe̍h-<wbr>siak-<wbr>siak</i></span><span class="say" data-r="tshiò-hai-hai" title="tshiò-hai-hai"><b class="hz">笑咍咍</b><i class="tl">tshiò-<wbr>hai-<wbr>hai</i></span></div></td><td>後兩字重複，描寫樣子</td></tr>
+    <tr><td class="pt">AAB</td><td><div class="ex c2"><span class="say" data-r="hiu-hiu-kiò" title="hiu-hiu-kiò"><b class="hz">咻咻叫</b><i class="tl">hiu-<wbr>hiu-<wbr>kiò</i></span><span class="say" data-r="pha-pha-tsáu" title="pha-pha-tsáu"><b class="hz">拋拋走</b><i class="tl">pha-<wbr>pha-<wbr>tsáu</i></span></div></td><td>前兩字重複，常描寫聲音、動作</td></tr>
+    <tr><td class="pt">AABB</td><td><div class="ex c4"><span class="say" data-r="tshing-tshing-khì-khì" title="tshing-tshing-khì-khì"><b class="hz">清清氣氣</b><i class="tl">tshing-<wbr>tshing-<wbr>khì-<wbr>khì</i></span><span class="say" data-r="huann-huann-hí-hí" title="huann-huann-hí-hí"><b class="hz">歡歡喜喜</b><i class="tl">huann-<wbr>huann-<wbr>hí-<wbr>hí</i></span></div><div class="ex c3"><span class="say" data-r="si-si-su̍t-su̍t" title="si-si-su̍t-su̍t"><b class="hz">窸窸窣窣</b><i class="tl">si-<wbr>si-<wbr>su̍t-<wbr>su̍t</i></span><span class="say" data-r="pin-pin-pòng-pòng" title="pin-pin-pòng-pòng"><b class="hz">乒乒乓乓</b><i class="tl">pin-<wbr>pin-<wbr>pòng-<wbr>pòng</i></span></div></td><td><span class="str">強化</span>　第一列 AB 可單獨用（清氣、歡喜）；第二列 AB 不能單獨成詞</td></tr>
+    <tr><td class="pt">ABAB</td><td><div class="ex c4"><span class="say" data-r="gām-bīn-gām-bīn" title="gām-bīn-gām-bīn"><b class="hz">儑面儑面</b><i class="tl">gām-<wbr>bīn-<wbr>gām-<wbr>bīn</i></span><span class="say" data-r="gōng-bīn-gōng-bīn" title="gōng-bīn-gōng-bīn"><b class="hz">戇面戇面</b><i class="tl">gōng-<wbr>bīn-<wbr>gōng-<wbr>bīn</i></span><span class="say" data-r="gōng-ti̍t-gōng-ti̍t" title="gōng-ti̍t-gōng-ti̍t"><b class="hz">戇直戇直</b><i class="tl">gōng-<wbr>ti̍t-<wbr>gōng-<wbr>ti̍t</i></span><span class="say" data-r="kóo-ì-kóo-ì" title="kóo-ì-kóo-ì"><b class="hz">古意古意</b><i class="tl">kóo-<wbr>ì-<wbr>kóo-<wbr>ì</i></span></div></td><td><span class="wk">弱化</span>　「有一點……的樣子」</td></tr>
+    <tr><td class="pt">ABAC</td><td><div class="ex c4"><span class="say" data-r="bô-siann-bô-seh" title="bô-siann-bô-seh"><b class="hz">無聲無說</b><i class="tl">bô-<wbr>siann-<wbr>bô-<wbr>seh</i></span><span class="say" data-r="siūnn-lâi-siūnn-khì" title="siūnn-lâi-siūnn-khì"><b class="hz">想來想去</b><i class="tl">siūnn-<wbr>lâi-<wbr>siūnn-<wbr>khì</i></span><span class="say" data-r="bô-ì-bô-sù" title="bô-ì-bô-sù"><b class="hz">無意無思</b><i class="tl">bô-<wbr>ì-<wbr>bô-<wbr>sù</i></span><span class="say" data-r="siūnn-khang-siūnn-phāng" title="siūnn-khang-siūnn-phāng"><b class="hz">想空想縫</b><i class="tl">siūnn-<wbr>khang-<wbr>siūnn-<wbr>phāng</i></span></div></td><td><span class="str">強化</span>　B、C 是並列式，可單獨使用</td></tr>
+    <tr><td class="pt">ABCB</td><td><div class="ex c4"><span class="say" data-r="tshinn-pōng-pe̍h-pōng" title="tshinn-pōng-pe̍h-pōng"><b class="hz">青磅白磅</b><i class="tl">tshinn-<wbr>pōng-<wbr>pe̍h-<wbr>pōng</i></span><span class="say" data-r="tshit-tsá-pueh-tsá" title="tshit-tsá-pueh-tsá"><b class="hz">七早八早</b><i class="tl">tshit-<wbr>tsá-<wbr>pueh-<wbr>tsá</i></span><span class="say" data-r="tshuì-tshiò-ba̍k-tshiò" title="tshuì-tshiò-ba̍k-tshiò"><b class="hz">喙笑目笑</b><i class="tl">tshuì-<wbr>tshiò-<wbr>ba̍k-<wbr>tshiò</i></span><span class="say" data-r="tshit-lāu-pueh-lāu" title="tshit-lāu-pueh-lāu"><b class="hz">七老八老</b><i class="tl">tshit-<wbr>lāu-<wbr>pueh-<wbr>lāu</i></span></div></td><td><span class="str">強化</span>　A、C 可單獨成詞</td></tr>
+    <tr><td class="pt">ABCC</td><td><div class="ex c4"><span class="say" data-r="lāu-lia̍t-kún-kún" title="lāu-lia̍t-kún-kún"><b class="hz">鬧熱滾滾</b><i class="tl">lāu-<wbr>lia̍t-<wbr>kún-<wbr>kún</i></span><span class="say" data-r="tshing-khì-liu-liu" title="tshing-khì-liu-liu"><b class="hz">清氣溜溜</b><i class="tl">tshing-<wbr>khì-<wbr>liu-<wbr>liu</i></span><span class="say" data-r="lāu-sîn-tsāi-tsāi" title="lāu-sîn-tsāi-tsāi"><b class="hz">老神在在</b><i class="tl">lāu-<wbr>sîn-<wbr>tsāi-<wbr>tsāi</i></span><span class="say" data-r="tsia̍h-lâng-kàu-kàu" title="tsia̍h-lâng-kàu-kàu"><b class="hz">食人夠夠</b><i class="tl">tsia̍h-<wbr>lâng-<wbr>kàu-<wbr>kàu</i></span></div></td><td><span class="str">強化</span>　AB 可單獨成詞（鬧熱、清氣）</td></tr>
+  </table></div>
+</section>
+
+<!-- ⑥ 句法特性 -->
+<section id="s6">
+  <div class="sh"><span class="no">6</span><h3>漢語（華、台、客）句法的 3 個特性</h3></div>
+  <p class="lead">和英語比起來，漢語的句子更「省」、更「活」：</p>
+  <div class="grid g3">
+    <div class="card"><h4><span class="tag">1</span> 主語可以省略</h4><p>英語每句都要有主語，台語不用。</p><p class="tip" style="margin-top:8px">桌仔跤斷去矣，毋著愛共桌仔跤釘釘咧。<br><small>（後半句沒有說「誰」要釘）</small></p></div>
+    <div class="card"><h4><span class="tag">2</span> 主題＋評論</h4><p>先說一個主題，再對它發表評論；可以連續好幾個主題，叫做<mark>主題鍊</mark>。</p><p class="tip" style="margin-top:8px"><b>伊的洋裝</b>真媠，<b>花草</b>真外式。</p></div>
+    <div class="card"><h4><span class="tag">3</span> 受詞位置很靈活</h4><p>受詞可以放在動詞後，也能移到句首當主題。</p><p class="tip" style="margin-top:8px">我食<b>飯</b>飽矣。<br><b>飯</b>我有食過矣。</p></div>
+  </div>
+</section>
+
+<!-- ⑦ 台語句型 -->
+<section id="s7">
+  <div class="sh"><span class="no">7</span><h3>台語句型的特色</h3></div>
+
+  <h4 style="font-size:21px;margin:8px 0">❶ 疑問句：三種問法</h4>
+  <div class="grid g3">
+    <div class="card"><h4>有……無？</h4><p>伊有欲來--無？</p><p class="sub">句尾「--無」一定要唸輕聲。</p></div>
+    <div class="card"><h4>敢……？</h4><p>伊敢欲來？</p></div>
+    <div class="card"><h4>……，是無？</h4><p>伊欲來，是無？</p></div>
+  </div>
+
+  <h4 style="font-size:21px;margin:22px 0 8px">❷「有」字句：一個「有」，七種用法</h4>
+  <div class="yu">
+    <div><b>所有</b>我有車。</div>
+    <div><b>存在</b>壁頂有一幅圖。</div>
+    <div><b>經驗</b>伊有去過日本。</div>
+    <div><b>附屬</b>桌仔有四枝跤。</div>
+    <div><b>現象</b>有人的所在，就有水。</div>
+    <div><b>進行</b>彼爿有工程咧做。</div>
+    <div><b>泛指</b>有的人愛食薰，有的人無愛。</div>
+  </div>
+  <div class="tip"><b>📌 講師補充</b>台語把「矣」放在句尾，不直接修飾動詞，這是台語和客語之間最大的差別。</div>
+
+  <h4 style="font-size:21px;margin:22px 0 8px">❸ 比較句：平比 vs 差比</h4>
+  <div class="grid g2">
+    <div class="card"><h4>平比 <span class="tag y">一樣</span></h4><ul class="ul"><li>我佮阿明<b>平懸</b>。</li><li>伊<b>親像</b>阿明<b>遐</b>古錐。</li><li>伊佮我<b>仝款</b>愛啉茶。</li></ul></div>
+    <div class="card"><h4>差比 <span class="tag">不一樣</span></h4><ul class="ul"><li>我<b>比</b>阿明（較）懸兩公分。</li><li>我<b>懸</b>阿明兩公分。</li><li>我<b>較懸</b>阿明。</li></ul></div>
+  </div>
+
+  <h4 style="font-size:21px;margin:22px 0 8px">❹ 兼語句：一個人「身兼兩職」</h4>
+  <p>公式：<b>S1 ＋ V1 ＋ O(＝S2) ＋ V2 ＋ O</b>。中間那個人，<mark>既是前一句的受詞，又是後一句的主語</mark>。</p>
+  <div class="grid g2">
+    <div class="card">
+      <div class="sent"><div class="w s"><b>伊</b><small>S1</small></div><div class="w v"><b>叫</b><small>V1</small></div><div class="w share"><b>我</b><small>O＝S2</small></div><div class="w v"><b>去洗</b><small>V2</small></div><div class="w o"><b>碗</b><small>O</small></div></div>
+      <p class="sub">(1) 伊 叫 我（S V O）　(2) 我 去洗 碗（S V O）</p>
+    </div>
+    <div class="card">
+      <div class="sent"><div class="w s"><b>學校</b><small>S1</small></div><div class="w v"><b>派</b><small>V1</small></div><div class="w share"><b>林老師</b><small>O＝S2</small></div><div class="w v"><b>去</b><small>V2</small></div><div class="w o"><b>研習</b><small>O</small></div></div>
+      <p class="sub">(1) 學校 派 林老師（S V O）　(2) 林老師 去 研習（S V O）</p>
+    </div>
+  </div>
+</section>
+
+<!-- 小測驗 -->
+<section id="quiz">
+  <div class="sh"><span class="no">✎</span><h3>隨堂小測驗</h3></div>
+  <div id="qwrap"></div>
+</section>
+</main>
+
+<footer class="site-footer"><span class="copy">© 2026 詹宗龍（臺中明道中學）</span></footer>
+
+<script>
+/* 章節導覽高亮 */
+(function(){
+  const links=[...document.querySelectorAll('#chips a')];
+  const ids=links.map(a=>a.getAttribute('href').slice(1));
+  let cur='';const nav=document.getElementById('chips');
+  function upd(){
+    const y=innerHeight*0.4;let id='';
+    ids.forEach(i=>{const el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<=y)id=i});
+    if(id===cur)return;cur=id;
+    links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+    const on=nav.querySelector('a.on');
+    if(on)nav.scrollTo({left:on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2,behavior:'smooth'});
+  }
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+
+/* 小測驗 */
+const BANK=[
+ {q:'「食飯」是哪一種複合詞？',a:'動賓式',o:['動賓式','動補式','偏正式','主謂式'],e:'食（動詞）＋飯（受詞）。'},
+ {q:'「曝焦」是哪一種複合詞？',a:'動補式',o:['動補式','動賓式','並列式','偏正式'],e:'曝（動詞）＋焦（結果），後字補充動詞的結果。'},
+ {q:'「翁某」是哪一種複合詞？',a:'並列式',o:['並列式','偏正式','主謂式','動賓式'],e:'翁和某一樣重要，沒有高低之分。'},
+ {q:'「花園」是哪一種複合詞？',a:'偏正式',o:['偏正式','並列式','動賓式','動補式'],e:'後字「園」較重要，「花」修飾它。'},
+ {q:'「天光」是哪一種複合詞？',a:'主謂式',o:['主謂式','偏正式','動補式','並列式'],e:'主角「天」（名詞）＋描述「光」。'},
+ {q:'「阿姑」的「阿」是什麼？',a:'前綴',o:['前綴','中綴','後綴','詞幹'],e:'「阿」放在前面，單獨沒有意思，是前綴。'},
+ {q:'「杯仔底」的「仔」是什麼？',a:'中綴',o:['中綴','前綴','後綴','單純詞'],e:'「仔」夾在中間，拿掉還剩「杯底」，是中綴。'},
+ {q:'「歌仔戲」屬於哪一種結構？',a:'偏正式',o:['偏正式','中綴派生詞','並列式','主謂式'],e:'「戲」比「歌仔」重要，所以是偏正式，不是中綴。'},
+ {q:'「頭犁犁」是哪一種重疊型式？',a:'ABB',o:['ABB','AAB','ABAB','AABB'],e:'頭（A）＋犁犁（BB）。'},
+ {q:'「紅紅」和「紅」比起來，程度是？',a:'比較弱',o:['比較弱','比較強','一樣','變成名詞'],e:'AA 是弱化：紅紅（有一點紅）＜紅＜紅紅紅（非常紅）。'},
+ {q:'「紅紅紅」的重疊效果是？',a:'強化',o:['強化','弱化','沒有變化','變成動詞'],e:'AAA 是強化，比單字「紅」更紅。'},
+ {q:'「古意古意」的重疊效果是？',a:'弱化',o:['弱化','強化','沒有變化','變成名詞'],e:'ABAB 型表示「有一點……的樣子」，是弱化。'},
+ {q:'「鬧熱滾滾」是哪一種重疊型式？',a:'ABCC',o:['ABCC','ABCB','ABAC','AABB'],e:'鬧熱（AB）＋滾滾（CC）。'},
+ {q:'「蜘蛛」屬於哪一類詞？',a:'單純詞',o:['單純詞','複合詞','派生詞','重疊詞'],e:'兩字拆開都沒有意思，是單純詞（衍聲詞）。'},
+ {q:'「伊有去過日本」的「有」表示什麼？',a:'經驗',o:['經驗','所有','存在','進行'],e:'表示曾經做過，是「經驗」用法。'},
+ {q:'「我懸阿明兩公分」是哪一種比較句？',a:'差比',o:['差比','平比','疑問句','兼語句'],e:'比出高低差別，是差比。'},
+ {q:'「伊叫我去洗碗」中，身兼受詞和主語的是？',a:'我',o:['我','伊','碗','叫'],e:'「我」是「叫」的受詞，也是「去洗碗」的主語。'},
+ {q:'「伊有欲來--無？」句尾「--無」要怎麼唸？',a:'輕聲',o:['輕聲','本調','變調','第9調'],e:'「有……無？」問句，句尾一定唸輕聲。'}
+];
+const N=10;let qs=[],idx=0,score=0;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const W=document.getElementById('qwrap');
+function start(){qs=shuf(BANK).slice(0,N);idx=0;score=0;show()}
+function show(){
+  const t=qs[idx];
+  W.innerHTML=`<div class="qbar"><b>第 ${idx+1} / ${N} 題</b><div class="prog"><i style="width:${idx/N*100}%"></i></div><b>得分 ${score}</b></div>
+  <div class="q">${t.q}</div><div class="opts">${shuf(t.o).map(o=>`<button class="opt">${o}</button>`).join('')}</div>
+  <div class="fb" id="fb"></div>`;
+  W.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b,t));
+}
+function pick(b,t){
+  const ok=b.textContent===t.a;if(ok)score++;
+  W.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent===t.a)x.classList.add('right')});
+  if(!ok)b.classList.add('wrong');
+  document.getElementById('fb').innerHTML=`<b style="color:${ok?'var(--ok)':'var(--ng)'}">${ok?'✔ 答對了！':'✘ 再想想：答案是「'+t.a+'」'}</b>　${t.e}<div style="margin-top:10px"><button class="btn" id="nx">${idx+1<N?'下一題 →':'看成績'}</button></div>`;
+  document.getElementById('nx').onclick=()=>{idx++;idx<N?show():end()};
+}
+function end(){
+  const msg=score>=9?'太厲害了，詞彙語法高手！':score>=7?'很不錯，再複習一下錯的題目。':'回到上面各章節再看一次，然後再挑戰！';
+  W.innerHTML=`<div class="result"><div>你的成績</div><div class="sc">${score} / ${N}</div><p>${msg}</p><button class="btn dk" id="again">再玩一次（換題目）</button></div>`;
+  document.getElementById('again').onclick=start;
+}
+start();
+</script>
+<!--TQRFULL--><div id="tqrfull" hidden title="點一下關閉"><div class="qrimg"><svg viewBox="0 0 43 43" role="img" aria-label="本網頁 QR code：台語文詞彙與語法"><rect width="43" height="43" fill="#fff"/><path fill="#000" shape-rendering="crispEdges" d="M9 1h3v1h-3zM14 1h2v1h-2zM17 1h1v1h-1zM19 1h3v1h-3zM23 1h1v1h-1zM26 1h2v1h-2zM31 1h1v1h-1zM12 2h1v1h-1zM14 2h2v1h-2zM17 2h2v1h-2zM20 2h1v1h-1zM22 2h2v1h-2zM29 2h2v1h-2zM33 2h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM13 3h2v1h-2zM17 3h1v1h-1zM20 3h3v1h-3zM27 3h5v1h-5zM33 3h1v1h-1zM10 4h2v1h-2zM14 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM23 4h1v1h-1zM27 4h3v1h-3zM32 4h2v1h-2zM9 5h3v1h-3zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM21 5h2v1h-2zM26 5h2v1h-2zM31 5h3v1h-3zM11 6h1v1h-1zM14 6h1v1h-1zM16 6h2v1h-2zM20 6h1v1h-1zM22 6h1v1h-1zM25 6h3v1h-3zM30 6h2v1h-2zM33 6h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h1v1h-1zM33 7h1v1h-1zM9 8h3v1h-3zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM24 8h2v1h-2zM27 8h2v1h-2zM32 8h2v1h-2zM6 9h2v1h-2zM11 9h3v1h-3zM15 9h1v1h-1zM19 9h1v1h-1zM21 9h3v1h-3zM25 9h2v1h-2zM28 9h1v1h-1zM30 9h1v1h-1zM35 9h1v1h-1zM37 9h1v1h-1zM39 9h1v1h-1zM41 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM5 10h2v1h-2zM9 10h4v1h-4zM15 10h3v1h-3zM19 10h3v1h-3zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h3v1h-3zM32 10h1v1h-1zM36 10h2v1h-2zM1 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM11 11h3v1h-3zM15 11h1v1h-1zM17 11h2v1h-2zM21 11h2v1h-2zM24 11h1v1h-1zM26 11h3v1h-3zM31 11h1v1h-1zM33 11h1v1h-1zM35 11h3v1h-3zM40 11h1v1h-1zM3 12h3v1h-3zM10 12h1v1h-1zM12 12h1v1h-1zM15 12h2v1h-2zM22 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM32 12h2v1h-2zM35 12h1v1h-1zM37 12h2v1h-2zM41 12h1v1h-1zM1 13h4v1h-4zM7 13h1v1h-1zM9 13h1v1h-1zM14 13h2v1h-2zM17 13h1v1h-1zM19 13h1v1h-1zM24 13h1v1h-1zM26 13h2v1h-2zM29 13h1v1h-1zM36 13h1v1h-1zM40 13h2v1h-2zM2 14h1v1h-1zM4 14h3v1h-3zM8 14h2v1h-2zM16 14h1v1h-1zM18 14h2v1h-2zM24 14h4v1h-4zM29 14h1v1h-1zM36 14h2v1h-2zM39 14h1v1h-1zM41 14h1v1h-1zM4 15h2v1h-2zM7 15h4v1h-4zM15 15h2v1h-2zM19 15h1v1h-1zM21 15h1v1h-1zM23 15h4v1h-4zM30 15h1v1h-1zM33 15h2v1h-2zM37 15h2v1h-2zM2 16h4v1h-4zM10 16h1v1h-1zM12 16h1v1h-1zM16 16h2v1h-2zM19 16h5v1h-5zM28 16h1v1h-1zM33 16h2v1h-2zM36 16h6v1h-6zM1 17h3v1h-3zM6 17h3v1h-3zM15 17h3v1h-3zM20 17h1v1h-1zM24 17h1v1h-1zM30 17h1v1h-1zM34 17h1v1h-1zM36 17h1v1h-1zM39 17h3v1h-3zM3 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM13 18h2v1h-2zM17 18h3v1h-3zM21 18h1v1h-1zM23 18h2v1h-2zM26 18h1v1h-1zM28 18h2v1h-2zM32 18h1v1h-1zM34 18h6v1h-6zM41 18h1v1h-1zM1 19h2v1h-2zM4 19h2v1h-2zM7 19h2v1h-2zM11 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM21 19h1v1h-1zM27 19h2v1h-2zM30 19h3v1h-3zM34 19h4v1h-4zM41 19h1v1h-1zM1 20h1v1h-1zM4 20h3v1h-3zM8 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM16 20h2v1h-2zM19 20h1v1h-1zM22 20h1v1h-1zM29 20h1v1h-1zM34 20h1v1h-1zM37 20h1v1h-1zM40 20h1v1h-1zM1 21h5v1h-5zM7 21h3v1h-3zM11 21h2v1h-2zM15 21h2v1h-2zM19 21h5v1h-5zM27 21h1v1h-1zM31 21h2v1h-2zM36 21h2v1h-2zM39 21h1v1h-1zM41 21h1v1h-1zM1 22h4v1h-4zM6 22h1v1h-1zM9 22h3v1h-3zM13 22h1v1h-1zM15 22h2v1h-2zM18 22h5v1h-5zM25 22h2v1h-2zM28 22h1v1h-1zM30 22h1v1h-1zM32 22h1v1h-1zM37 22h2v1h-2zM3 23h2v1h-2zM6 23h2v1h-2zM9 23h1v1h-1zM11 23h2v1h-2zM14 23h2v1h-2zM19 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM28 23h2v1h-2zM31 23h1v1h-1zM34 23h6v1h-6zM3 24h2v1h-2zM11 24h1v1h-1zM13 24h3v1h-3zM19 24h2v1h-2zM23 24h1v1h-1zM25 24h2v1h-2zM29 24h1v1h-1zM32 24h3v1h-3zM37 24h1v1h-1zM41 24h1v1h-1zM1 25h1v1h-1zM4 25h6v1h-6zM13 25h1v1h-1zM18 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM27 25h3v1h-3zM33 25h1v1h-1zM35 25h2v1h-2zM38 25h2v1h-2zM1 26h6v1h-6zM8 26h1v1h-1zM17 26h2v1h-2zM20 26h1v1h-1zM23 26h2v1h-2zM26 26h4v1h-4zM32 26h1v1h-1zM35 26h4v1h-4zM40 26h2v1h-2zM1 27h1v1h-1zM5 27h1v1h-1zM7 27h3v1h-3zM15 27h1v1h-1zM17 27h2v1h-2zM21 27h1v1h-1zM23 27h4v1h-4zM28 27h2v1h-2zM33 27h2v1h-2zM37 27h1v1h-1zM2 28h1v1h-1zM8 28h1v1h-1zM11 28h3v1h-3zM17 28h1v1h-1zM19 28h1v1h-1zM23 28h1v1h-1zM29 28h1v1h-1zM31 28h2v1h-2zM34 28h8v1h-8zM3 29h5v1h-5zM10 29h1v1h-1zM14 29h1v1h-1zM20 29h2v1h-2zM23 29h4v1h-4zM29 29h2v1h-2zM32 29h1v1h-1zM34 29h1v1h-1zM38 29h3v1h-3zM1 30h1v1h-1zM3 30h1v1h-1zM11 30h3v1h-3zM15 30h5v1h-5zM21 30h1v1h-1zM23 30h1v1h-1zM26 30h2v1h-2zM31 30h1v1h-1zM33 30h2v1h-2zM36 30h4v1h-4zM41 30h1v1h-1zM1 31h2v1h-2zM4 31h1v1h-1zM6 31h3v1h-3zM11 31h2v1h-2zM15 31h1v1h-1zM17 31h3v1h-3zM22 31h2v1h-2zM25 31h4v1h-4zM31 31h1v1h-1zM33 31h2v1h-2zM38 31h1v1h-1zM41 31h1v1h-1zM1 32h1v1h-1zM5 32h2v1h-2zM9 32h1v1h-1zM12 32h1v1h-1zM14 32h2v1h-2zM18 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM31 32h3v1h-3zM35 32h4v1h-4zM41 32h1v1h-1zM1 33h1v1h-1zM3 33h1v1h-1zM7 33h1v1h-1zM9 33h3v1h-3zM14 33h1v1h-1zM16 33h2v1h-2zM19 33h1v1h-1zM22 33h3v1h-3zM28 33h1v1h-1zM30 33h1v1h-1zM32 33h6v1h-6zM39 33h1v1h-1zM41 33h1v1h-1zM9 34h2v1h-2zM19 34h1v1h-1zM21 34h1v1h-1zM23 34h1v1h-1zM25 34h1v1h-1zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h1v1h-1zM37 34h2v1h-2zM13 35h1v1h-1zM15 35h1v1h-1zM17 35h2v1h-2zM22 35h1v1h-1zM25 35h6v1h-6zM32 35h2v1h-2zM35 35h1v1h-1zM37 35h3v1h-3zM9 36h1v1h-1zM11 36h2v1h-2zM16 36h1v1h-1zM20 36h1v1h-1zM24 36h1v1h-1zM26 36h1v1h-1zM30 36h4v1h-4zM37 36h2v1h-2zM40 36h1v1h-1zM11 37h5v1h-5zM18 37h1v1h-1zM22 37h1v1h-1zM24 37h1v1h-1zM28 37h1v1h-1zM30 37h1v1h-1zM32 37h6v1h-6zM10 38h1v1h-1zM12 38h3v1h-3zM18 38h1v1h-1zM20 38h1v1h-1zM22 38h1v1h-1zM25 38h2v1h-2zM28 38h2v1h-2zM31 38h3v1h-3zM36 38h1v1h-1zM38 38h2v1h-2zM41 38h1v1h-1zM11 39h1v1h-1zM13 39h3v1h-3zM17 39h2v1h-2zM20 39h1v1h-1zM22 39h4v1h-4zM27 39h2v1h-2zM30 39h3v1h-3zM34 39h4v1h-4zM39 39h2v1h-2zM14 40h1v1h-1zM16 40h1v1h-1zM18 40h2v1h-2zM21 40h1v1h-1zM25 40h3v1h-3zM29 40h1v1h-1zM31 40h1v1h-1zM34 40h1v1h-1zM37 40h2v1h-2zM41 40h1v1h-1zM10 41h2v1h-2zM14 41h2v1h-2zM17 41h1v1h-1zM21 41h1v1h-1zM23 41h2v1h-2zM30 41h1v1h-1zM35 41h3v1h-3z"/><path fill="#000" fill-rule="evenodd" d="M3.2 1h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM3.4 2h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM3.9 3h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9zM37.2 1h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM37.4 2h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM37.9 3h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9zM3.2 35h2.6a2.2 2.2 0 0 1 2.2 2.2v2.6a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-2.6a2.2 2.2 0 0 1 2.2 -2.2zM3.4 36h2.2a1.4 1.4 0 0 1 1.4 1.4v2.2a1.4 1.4 0 0 1 -1.4 1.4h-2.2a1.4 1.4 0 0 1 -1.4 -1.4v-2.2a1.4 1.4 0 0 1 1.4 -1.4zM3.9 37h1.2a0.9 0.9 0 0 1 0.9 0.9v1.2a0.9 0.9 0 0 1 -0.9 0.9h-1.2a0.9 0.9 0 0 1 -0.9 -0.9v-1.2a0.9 0.9 0 0 1 0.9 -0.9z"/><text text-anchor="middle" dominant-baseline="central" font-family='"Microsoft JhengHei","PingFang TC","Noto Sans TC","IansuiHak",sans-serif' font-weight="700" font-size="4.30" fill="#FF0033" stroke="#fff" stroke-width="1.1" stroke-linejoin="round" paint-order="stroke"><tspan x="21.5" y="21.50">台語文詞彙與語法</tspan></text></svg></div><div class="qrft"><div class="qrh">點一下畫面關閉</div><div class="qrc">© 2026 詹宗龍（臺中明道中學）</div></div></div>
+<script>
+(function(){
+var d=document,de=d.documentElement,b=d.getElementById('tqrb'),fb=d.getElementById('tqrf'),f=d.getElementById('tqrfull'),fs=false;
+function fsEl(){return d.fullscreenElement||d.webkitFullscreenElement;}
+function fsReq(){var r=de.requestFullscreen||de.webkitRequestFullscreen;if(!r)return Promise.reject();var p=r.call(de);return p&&p.then?p:Promise.resolve();}
+function fsExit(){var x=d.exitFullscreen||d.webkitExitFullscreen;if(x&&fsEl()){var p=x.call(d);if(p&&p.catch)p.catch(function(){});}}
+if(fb&&!(de.requestFullscreen||de.webkitRequestFullscreen)){fb.parentNode.removeChild(fb);fb=null;}
+function close(){if(f.hidden)return;f.hidden=true;if(fs)fsExit();fs=false;}
+b.addEventListener('click',function(){f.hidden=false;if(!fsEl())fsReq().then(function(){fs=true;}).catch(function(){});});
+if(fb)fb.addEventListener('click',function(){if(fsEl())fsExit();else fsReq().catch(function(){});});
+f.addEventListener('click',close);
+d.addEventListener('keydown',function(e){if(!f.hidden&&e.key==='Escape')close();});
+function fsc(){var on=!!fsEl(),t=on?'離開全螢幕':'全螢幕';if(fb){fb.classList.toggle('on',on);fb.title=t;fb.setAttribute('aria-label',t);}if(!on&&fs){fs=false;f.hidden=true;}}
+d.addEventListener('fullscreenchange',fsc);d.addEventListener('webkitfullscreenchange',fsc);
+})();
+</script><!--/TQRFULL-->
+<script src="https://cyril-mingdao.github.io/taigi-class-games/assets/snd-plus.js"></script>
+<script>
+/* 點例詞卡片播教育部整詞錄音（snd-plus：整詞優先，查無才音節組合） */
+document.addEventListener('click',e=>{
+  const s=e.target.closest('.ex span.say');if(!s||!window.MdSnd)return;
+  document.querySelectorAll('.ex span.say.playing').forEach(x=>x.classList.remove('playing'));
+  s.classList.add('playing');setTimeout(()=>s.classList.remove('playing'),1400);
+  MdSnd.play(null,s.dataset.r);
+});
+</script>
+<script id="thk-js">
+/* 下載鈕：先預覽（不進入全螢幕），再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
+   © 2026 詹宗龍（臺中明道中學） */
+(() => {
+  const DOCS = [{"tab": "學思達講義", "title": "個人版學思達講義《台語文詞彙與語法》", "img": "handout.webp?v=5608626e", "pdf": "handout.pdf?v=54ea39a5", "name": "詹宗龍-台語文詞彙與語法-學思達講義.pdf"}];
+  const d = document, $ = id => d.getElementById(id);
+  const ov = d.createElement('div');
+  ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
+  ov.innerHTML = '<div class="thk-bar">' + (DOCS.length > 1 ? '<div class="thk-tabs" role="tablist">' +
+      DOCS.map((x, i) => '<button type="button" class="thk-tab" role="tab" data-i="' + i + '">' + x.tab + '</button>').join('') + '</div>' : '') +
+    '<div class="thk-ttl"></div>' +
+    '<button type="button" class="thk-dl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10.5l5 5 5-5M4 16.5V20h16v-3.5"/></svg>下載 PDF</button>' +
+    '<button type="button" class="thk-x" title="關閉" aria-label="關閉">✕</button></div>' +
+    '<div class="thk-body"><img alt=""></div><div class="thk-note">點預覽圖可放大／縮小・Esc 關閉</div>';
+  d.body.appendChild(ov);
+  const body = ov.querySelector('.thk-body'), img = ov.querySelector('img'), ttl = ov.querySelector('.thk-ttl');
+  let cur = 0;
+  function show(i) {
+    cur = i; const x = DOCS[i];
+    ov.querySelectorAll('.thk-tab').forEach(t => t.setAttribute('aria-selected', +t.dataset.i === i));
+    ttl.textContent = x.title; img.alt = x.title + '（預覽）'; img.src = x.img; body.classList.remove('zoom'); body.scrollTop = 0;
+  }
+  // 預覽視窗本身就鋪滿視窗（position:fixed），不進入全螢幕（老師 2026-12-08 規定）
+  function open() { ov.hidden = false; show(cur); }
+  function close() { ov.hidden = true; }
+  async function save() {
+    const x = DOCS[cur];
+    const plain = () => { const a = d.createElement('a'); a.href = x.pdf; a.download = x.name; d.body.appendChild(a); a.click(); a.remove(); };
+    if (window.showSaveFilePicker) {
+      let h;
+      try { h = await window.showSaveFilePicker({ suggestedName: x.name, startIn: 'desktop', types: [{ description: 'PDF', accept: { 'application/pdf': ['.pdf'] } }] }); }
+      catch (err) { if (err && err.name === 'AbortError') return; h = null; }
+      if (h) { try { const r = await fetch(x.pdf, { cache: 'no-store' }); if (!r.ok) throw 0; const w = await h.createWritable(); await r.body.pipeTo(w); return; } catch (_) {} }
+    }
+    plain();
+  }
+  let b = $('thkb');
+  if (b) { const c = b.cloneNode(true); b.replaceWith(c); b = c; }   // 拿掉原本的直接下載，改開預覽
+  // 下載鈕與預覽視窗內的點擊／按鍵一律在 window 捕獲階段自己處理並停止傳遞，
+  // 頁面「第一次點擊就自動全螢幕」之類的 document 監聽收不到 → 按下載圖示不會全螢幕。
+  const guard = e => {
+    const t = e.target; if (!t || !t.closest) return;
+    const onBtn = b && b.contains(t), inOv = !ov.hidden && ov.contains(t);
+    if (!onBtn && !inOv) return;
+    e.stopPropagation();
+    if (e.type !== 'click') return;
+    e.preventDefault();
+    if (onBtn) { open(); if (b.blur) b.blur(); return; }
+    const tab = t.closest('.thk-tab');
+    if (tab) show(+tab.dataset.i);
+    else if (t.closest('.thk-dl')) save();
+    else if (t.closest('.thk-x')) close();
+    else if (t === img) body.classList.toggle('zoom');
+  };
+  ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'dblclick'].forEach(k => window.addEventListener(k, guard, true));
+  window.addEventListener('keydown', e => { if (ov.hidden) return; e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); close(); } }, true);
+})();
+</script>
+</body>
+</html>
