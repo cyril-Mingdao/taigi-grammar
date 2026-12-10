@@ -213,8 +213,6 @@ footer.site-footer{background:var(--black);color:#ccc;text-align:center;padding:
 #thk .thk-body.zoom img{max-height:none;width:min(100%,1240px);cursor:zoom-out;margin:0 auto}
 #thk .thk-note{color:#bbb;font-size:clamp(11px,1.8vmin,15px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:560px){#thk .thk-ttl{display:none}#thk .thk-tabs{flex:1 1 auto}#thk .thk-tab{padding:.35em .6em}#thk .thk-dl{padding:.45em .7em}}
-.zh{font-size:.72em;font-weight:400;opacity:.75;margin-left:1px;white-space:nowrap;letter-spacing:0}
-.hero h2 span.zh{color:inherit}
 </style></head>
 <body>
 <header class="top"><h1>台語文<b>詞彙</b>與<b>語法</b></h1><!--TBTNS--><div class="tbtns"><button type="button" id="tqrh" title="宗龍的台語課網站" aria-label="宗龍的台語課網站" onclick="window.open('https://sites.google.com/ms.mingdao.edu.tw/tsiam','_blank','noopener')"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></button><button type="button" id="tqrf" title="全螢幕" aria-label="全螢幕"><svg class="qi en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2.5H5.5V10H3zm11 0h7v7h-2.5V5.5H14zM3 14h2.5v4.5H10V21H3zm15.5 0H21v7h-7v-2.5h4.5z"/></svg><svg class="qi ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 3H10v7H3V7.5h4.5zM14 3h2.5v4.5H21V10h-7zM3 14h7v7H7.5v-4.5H3zm11 0h7v2.5h-4.5V21H14z"/></svg></button><button type="button" id="tqrb" title="全螢幕顯示本網頁 QR code" aria-label="全螢幕顯示本網頁 QR code"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg></button><button type="button" id="thkb" title="學思達講義（預覽、下載 PDF）" aria-label="學思達講義：預覽與下載 PDF"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10.5l5 5 5-5M4 16.5V20h16v-3.5"/></svg></button></div><!--/TBTNS-->
@@ -541,7 +539,7 @@ document.addEventListener('click',e=>{
 /* 下載鈕：先預覽（不進入全螢幕），再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
    © 2026 詹宗龍（臺中明道中學） */
 (() => {
-  const DOCS = [{"tab": "學思達講義", "title": "個人版學思達講義《台語文詞彙與語法》", "img": "handout.webp?v=5608626e", "pdf": "handout.pdf?v=54ea39a5", "name": "詹宗龍-台語文詞彙與語法-學思達講義.pdf"}];
+  const DOCS = [{"tab": "學思達講義", "title": "個人版學思達講義《台語文詞彙與語法》", "img": "handout.webp?v=5745fcf4", "pdf": "handout.pdf?v=716ad0af", "name": "詹宗龍-台語文詞彙與語法-學思達講義.pdf"}];
   const d = document, $ = id => d.getElementById(id);
   const ov = d.createElement('div');
   ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
