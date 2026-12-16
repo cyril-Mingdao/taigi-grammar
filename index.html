@@ -202,7 +202,7 @@ footer.site-footer{background:var(--black);color:#ccc;text-align:center;padding:
 #thk *{box-sizing:border-box}
 #thk .thk-bar{display:flex;align-items:center;gap:clamp(6px,1.2vmin,12px);flex-wrap:nowrap;min-width:0}
 #thk .thk-tabs{display:flex;gap:6px;flex:0 1 auto;min-width:0}
-#thk .thk-tab{border:2px solid #FFD400;background:transparent;color:#FFD400;border-radius:999px;padding:.35em .9em;font:inherit;font-weight:900;font-size:clamp(13px,2.2vmin,19px);white-space:nowrap;cursor:pointer}
+#thk .thk-tab{text-decoration:none;border:2px solid #FFD400;background:transparent;color:#FFD400;border-radius:999px;padding:.35em .9em;font:inherit;font-weight:900;font-size:clamp(13px,2.2vmin,19px);white-space:nowrap;cursor:pointer}
 #thk .thk-tab[aria-selected="true"]{background:#FFD400;color:#111}
 #thk .thk-ttl{flex:1 1 auto;min-width:0;font-weight:900;font-size:clamp(14px,2.4vmin,22px);color:#FFD400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #thk .thk-dl{flex:0 0 auto;display:inline-flex;align-items:center;gap:.4em;border:0;border-radius:999px;background:#FFD400;color:#111;font:inherit;font-weight:900;font-size:clamp(13px,2.2vmin,19px);padding:.45em 1em;white-space:nowrap;cursor:pointer}
@@ -210,9 +210,17 @@ footer.site-footer{background:var(--black);color:#ccc;text-align:center;padding:
 #thk .thk-x{flex:0 0 auto;width:clamp(34px,5.6vmin,46px);height:clamp(34px,5.6vmin,46px);border:2px solid #fff;border-radius:50%;background:transparent;color:#fff;font-size:clamp(18px,3vmin,26px);line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 #thk .thk-body{flex:1 1 auto;min-height:0;overflow:auto;background:#2A2A2A;border-radius:12px;display:flex;justify-content:center;align-items:flex-start;padding:clamp(8px,2vmin,24px)}
 #thk .thk-body img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.5);cursor:zoom-in;margin:auto}
-#thk .thk-body.zoom img{max-height:none;width:min(100%,1240px);cursor:zoom-out;margin:0 auto}
+#thk .thk-body.thk-multi{flex-direction:column;justify-content:flex-start;align-items:center;gap:clamp(8px,2vmin,24px)}
+#thk .thk-body.thk-multi img{flex:0 0 auto;margin:0 auto}
+#thk .thk-body.thk-multi img{aspect-ratio:210/297}
+#thk .thk-body.thk-wide{padding:0 clamp(0px,1.2vw,24px)}
+#thk .thk-body.thk-wide.thk-zoom.thk-zoom img{width:100%}   /* 講義預設滿版寬（老師 2026-12-16）；點圖縮成整頁 */
+#thk .thk-body.thk-zoom img{max-height:none;width:min(100%,1240px);cursor:zoom-out;margin:0 auto}
+#thk .thk-bar,#thk .thk-note{flex:0 0 auto}   /* 大圖時不可被壓扁 */
 #thk .thk-note{color:#bbb;font-size:clamp(11px,1.8vmin,15px);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:560px){#thk .thk-ttl{display:none}#thk .thk-tabs{flex:1 1 auto}#thk .thk-tab{padding:.35em .6em}#thk .thk-dl{padding:.45em .7em}}
+@media (max-width:480px){#thk .thk-bar,#thk .thk-tabs{gap:4px}#thk .thk-tab,#thk .thk-dl{font-size:12px}#thk .thk-tab{padding:.35em .45em;border-width:1.5px}#thk .thk-dl{padding:.45em .6em;margin-left:auto}#thk .thk-dl .dw{display:none}}
+@media (max-width:560px){#thk .thk-bar:has(.thk-tab:nth-child(4)){flex-wrap:wrap}#thk .thk-bar:has(.thk-tab:nth-child(4)) .thk-tabs{order:3;flex:1 0 100%}#thk .thk-tab:nth-child(4),#thk .thk-tab:has(~.thk-tab:nth-child(4)){flex:1 1 auto;text-align:center}#thk .thk-bar:has(.thk-tab:nth-child(4)) .thk-dl{margin-left:auto}}   /* 四個以上分頁：手機分頁自成一列 */
 </style></head>
 <body>
 <header class="top"><h1>台語文<b>詞彙</b>與<b>語法</b></h1><!--TBTNS--><div class="tbtns"><button type="button" id="tqrh" title="宗龍的台語課網站" aria-label="宗龍的台語課網站" onclick="window.open('https://sites.google.com/ms.mingdao.edu.tw/tsiam','_blank','noopener')"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg></button><button type="button" id="tqrf" title="全螢幕" aria-label="全螢幕"><svg class="qi en" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h7v2.5H5.5V10H3zm11 0h7v7h-2.5V5.5H14zM3 14h2.5v4.5H10V21H3zm15.5 0H21v7h-7v-2.5h4.5z"/></svg><svg class="qi ex" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 3H10v7H3V7.5h4.5zM14 3h2.5v4.5H21V10h-7zM3 14h7v7H7.5v-4.5H3zm11 0h7v2.5h-4.5V21H14z"/></svg></button><button type="button" id="tqrb" title="全螢幕顯示本網頁 QR code" aria-label="全螢幕顯示本網頁 QR code"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h3v3h-3zm3-3h2v3h-2zm-6 6h3v2h-3zm5 0h3v2h-3z"/></svg></button><button type="button" id="thkb" title="學思達講義（預覽、下載 PDF）" aria-label="學思達講義：預覽與下載 PDF"><svg class="qi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10.5l5 5 5-5M4 16.5V20h16v-3.5"/></svg></button></div><!--/TBTNS-->
@@ -539,23 +547,26 @@ document.addEventListener('click',e=>{
 /* 下載鈕：先預覽（不進入全螢幕），再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
    © 2026 詹宗龍（臺中明道中學） */
 (() => {
-  const DOCS = [{"tab": "學思達講義", "title": "個人版學思達講義《台語文詞彙與語法》", "img": "handout.webp?v=5745fcf4", "pdf": "handout.pdf?v=716ad0af", "name": "詹宗龍-台語文詞彙與語法-學思達講義.pdf"}];
+  const DOCS = [{"tab": "學思達講義(個人)", "title": "學思達講義(個人)《台語文詞彙與語法》", "img": ["handout-1.webp?v=25ba6447", "handout-2.webp?v=a32760d4"], "pdf": "handout.pdf?v=6cc243a4", "name": "詹宗龍-台語文詞彙與語法-學思達講義(個人).pdf", "wide": true}], LINKS = [];
   const d = document, $ = id => d.getElementById(id);
   const ov = d.createElement('div');
   ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
-  ov.innerHTML = '<div class="thk-bar">' + (DOCS.length > 1 ? '<div class="thk-tabs" role="tablist">' +
-      DOCS.map((x, i) => '<button type="button" class="thk-tab" role="tab" data-i="' + i + '">' + x.tab + '</button>').join('') + '</div>' : '') +
+  ov.innerHTML = '<div class="thk-bar">' + (DOCS.length + LINKS.length > 1 ? '<div class="thk-tabs" role="tablist">' +
+      DOCS.map((x, i) => '<button type="button" class="thk-tab" role="tab" data-i="' + i + '">' + x.tab + '</button>').join('') +
+      LINKS.map(x => '<a class="thk-tab" target="_blank" rel="noopener" href="' + x[1] + '">' + x[0] + '</a>').join('') + '</div>' : '') +
     '<div class="thk-ttl"></div>' +
-    '<button type="button" class="thk-dl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10.5l5 5 5-5M4 16.5V20h16v-3.5"/></svg>下載 PDF</button>' +
+    '<button type="button" class="thk-dl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 10.5l5 5 5-5M4 16.5V20h16v-3.5"/></svg><span class="dw">下載 </span>PDF</button>' +
     '<button type="button" class="thk-x" title="關閉" aria-label="關閉">✕</button></div>' +
-    '<div class="thk-body"><img alt=""></div><div class="thk-note">點預覽圖可放大／縮小・Esc 關閉</div>';
+    '<div class="thk-body"></div><div class="thk-note">點預覽圖可放大／縮小・Esc 關閉</div>';
   d.body.appendChild(ov);
-  const body = ov.querySelector('.thk-body'), img = ov.querySelector('img'), ttl = ov.querySelector('.thk-ttl');
+  const body = ov.querySelector('.thk-body'), ttl = ov.querySelector('.thk-ttl'), note = ov.querySelector('.thk-note');
   let cur = 0;
   function show(i) {
     cur = i; const x = DOCS[i];
-    ov.querySelectorAll('.thk-tab').forEach(t => t.setAttribute('aria-selected', +t.dataset.i === i));
-    ttl.textContent = x.title; img.alt = x.title + '（預覽）'; img.src = x.img; body.classList.remove('zoom'); body.scrollTop = 0;
+    ov.querySelectorAll('.thk-tab[data-i]').forEach(t => t.setAttribute('aria-selected', +t.dataset.i === i));
+    ttl.textContent = x.title; const pages = [].concat(x.img);   // 多頁講義逐頁往下排
+    body.innerHTML = pages.map((u, k) => '<img loading="' + (k ? 'lazy' : 'eager') + '" src="' + u + '" alt="' + x.title + '（預覽' + (pages.length > 1 ? ' ' + (k + 1) + '／' + pages.length : '') + '）">').join('');
+    body.classList.toggle('thk-multi', pages.length > 1); note.textContent = (pages.length > 1 ? '共 ' + pages.length + ' 頁，往下捲看全部・' : '') + '點預覽圖可放大／縮小・Esc 關閉'; body.classList.toggle('thk-wide', !!x.wide); body.classList.toggle('thk-zoom', !!x.wide); body.scrollTop = 0;
   }
   // 預覽視窗本身就鋪滿視窗（position:fixed），不進入全螢幕（老師 2026-12-08 規定）
   function open() { ov.hidden = false; show(cur); }
@@ -584,10 +595,11 @@ document.addEventListener('click',e=>{
     e.preventDefault();
     if (onBtn) { open(); if (b.blur) b.blur(); return; }
     const tab = t.closest('.thk-tab');
-    if (tab) show(+tab.dataset.i);
+    if (tab && tab.href) window.open(tab.href, '_blank', 'noopener');
+    else if (tab) show(+tab.dataset.i);
     else if (t.closest('.thk-dl')) save();
     else if (t.closest('.thk-x')) close();
-    else if (t === img) body.classList.toggle('zoom');
+    else if (t.tagName === 'IMG') { body.classList.toggle('thk-zoom'); if (body.classList.contains('thk-multi')) t.scrollIntoView({ block: 'start' }); }
   };
   ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'dblclick'].forEach(k => window.addEventListener(k, guard, true));
   window.addEventListener('keydown', e => { if (ov.hidden) return; e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); close(); } }, true);
